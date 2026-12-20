@@ -387,28 +387,29 @@ jobs:
       # UPDATE HELM IMAGE TAGS
       # ----------------------------------------------
 
-      - name: Install YQ and Update Image tags
-        env:
-          IMAGE_TAG: ${{env.IMAGE_TAG}}
+      - name: Install YQ
         run: |
-          YQ_VERSION="v4.2.0"
+          YQ_VERSION="v4.45.4"
           sudo wget https://github.com/mikefarah/yq/releases/download/${YQ_VERSION}/yq_linux_amd64.tar.gz -O - |\
           tar xz && sudo mv yq_linux_amd64 /usr/local/bin/yq
 
           sudo chmod +x /usr/local/bin/yq
           yq --version
 
+      - name: Update Helm image tags
+        env:
+          IMAGE_TAG: ${{env.IMAGE_TAG}}
+        run: |
           FILE="helm/bankapp/values.yaml"
 
           # Update frontend image
-          yq eval '.frontend.images.tag = strenv(IMAGE_TAG)' -i "$FILE"
+          yq -i '.frontend.images.tag = strenv(IMAGE_TAG)' "$FILE"
 
           # Update backend image
-          yq eval '.backend.images.tag = strenv(IMAGE_TAG)' -i "$FILE"
-          
+          yq -i '.backend.images.tag = strenv(IMAGE_TAG)' '$FILE'
 
           # Validate
-          yq -e
+          yq -e \
             .frontend.images.tag == strenv(IMAGE_TAG) and
             .backend.images.tag == strenv(IMAGE_TAG)
             '$FILE' >> /dev/null
