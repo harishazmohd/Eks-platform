@@ -401,10 +401,11 @@ jobs:
           FILE="helm/bankapp/values.yaml"
 
           # Update frontend image
-          yq -i '.frontend.images.tag = strenv(IMAGE_TAG)' "$FILE"
+          yq eval '.frontend.images.tag = strenv(IMAGE_TAG)' -i "$FILE"
 
           # Update backend image
-          yq -i '.backend.images.tag = strenv(IMAGE_TAG)' "$FILE"
+          yq eval '.backend.images.tag = strenv(IMAGE_TAG)' -i "$FILE"
+          
 
           # Validate
           yq -e
