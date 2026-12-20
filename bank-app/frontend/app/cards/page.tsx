@@ -30,7 +30,7 @@ interface CardItem {
   cardNumber: string;
   cardHolder: string;
   expiryDate: string;
-  cvv: string;
+  cvv?: string;
   cardType: string;
   brand: string;
   label: string;
@@ -509,7 +509,7 @@ export default function CardsAndVaults() {
                 <div style={{ textAlign: 'right' }}>
                   <div className={styles.cardHolderLabel}>CVV / Exp</div>
                   <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.85rem', color: '#f8fafc' }}>
-                    {showCardDetails ? `${currentCard.cvv} • ${currentCard.expiryDate}` : `••• • ${currentCard.expiryDate}`}
+                    {showCardDetails && currentCard.cvv ? `${currentCard.cvv} • ${currentCard.expiryDate}` : `••• • ${currentCard.expiryDate}`}
                   </div>
                 </div>
               </div>

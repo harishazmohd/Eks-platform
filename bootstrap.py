@@ -81,7 +81,7 @@ def run_terraform_init():
 
     if apply.returncode != 0:
         print("Terraform apply failed.")
-        sys.exit(result.returncode)
+        sys.exit(apply.returncode)
 
 
     print("Terraform init completed successfully.")

@@ -4,10 +4,13 @@
   "description": "",
   "main": "dist/index.js",
   "scripts": {
-    "start": "node run-migrations.js && node dist/index.js",
+    "start": "node dist/index.js",
+    "migrate": "node run-migrations.js",
     "dev": "ts-node index.ts",
     "build": "tsc",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test:unit": "node -r ts-node/register --test tests/unit.test.ts",
+    "test:integration": "node -r ts-node/register --test tests/integration.test.ts"
   },
   "keywords": [],
   "author": "",

@@ -121,13 +121,24 @@ resource "aws_iam_policy" "github_actions_ecr" {
           "ecr:InitiateLayerUpload",
           "ecr:PutImage",
           "ecr:UploadLayerPart",
-          "ecr:BatchGetImage"
+          "ecr:BatchGetImage",
+          "ecr:GetDownloadUrlForLayer",
+          "ecr:DescribeRepositories"
         ]
 
         Resource = [
           var.frontend_ecr_arn,
           var.backend_ecr_arn
         ]
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "kms:GenerateDataKey",
+          "kms:Decrypt",
+          "kms:DescribeKey"
+        ]
+        Resource = var.ecr_kms_key_arn
       }
     ]
   })
