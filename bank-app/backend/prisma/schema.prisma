@@ -27,7 +27,7 @@ model Account {
   user          User          @relation(fields: [userId], references: [id])
   accountNumber String        @unique
   accountType   String        @default("CHECKING") // "CHECKING", "SAVINGS", "CREDIT"
-  balance       Float         @default(0.0)
+  balance       Decimal       @default(0.00) @db.Decimal(15, 2)
   transactions  Transaction[] @relation("AccountTransactions")
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
@@ -38,7 +38,7 @@ model Transaction {
   accountId   String
   account     Account  @relation("AccountTransactions", fields: [accountId], references: [id])
   type        String   // "DEPOSIT", "WITHDRAWAL", "TRANSFER_IN", "TRANSFER_OUT"
-  amount      Float
+  amount      Decimal  @db.Decimal(15, 2)
   category    String   @default("GENERAL") // "GROCERIES", "SALARY", "TRANSFER", "ENTERTAINMENT", "GENERAL"
   status      String   @default("COMPLETED") // "PENDING", "COMPLETED", "FAILED"
   description String?
@@ -60,9 +60,9 @@ model Loan {
   id           String   @id @default(uuid())
   userId       String
   user         User     @relation(fields: [userId], references: [id])
-  amount       Float
-  interestRate Float    @default(5.0)
-  status       String   @default("PENDING") // "PENDING", "APPROVED", "REJECTED"
+  amount       Decimal  @db.Decimal(15, 2)
+  interestRate Decimal  @default(5.00) @db.Decimal(5, 2)
+  status       String   @default("PENDING") // "PENDING", "APPROVED", "REJECTED", "PAID"
   createdAt    DateTime @default(now())
 }
 
@@ -71,8 +71,8 @@ model Vault {
   userId        String
   user          User     @relation(fields: [userId], references: [id])
   name          String
-  targetAmount  Float
-  currentAmount Float    @default(0.0)
+  targetAmount  Decimal  @db.Decimal(15, 2)
+  currentAmount Decimal  @default(0.00) @db.Decimal(15, 2)
   category      String   @default("SAVINGS") // "EMERGENCY", "TRAVEL", "TECH", "EDUCATION", "HOME", "SAVINGS"
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
@@ -82,15 +82,14 @@ model Card {
   id                 String   @id @default(uuid())
   userId             String
   user               User     @relation(fields: [userId], references: [id])
-  cardNumber         String   @unique
+  cardNumber         String
   cardHolder         String
   expiryDate         String
-  cvv                String
   cardType           String   @default("VIRTUAL") // "VIRTUAL", "PHYSICAL"
   brand              String   @default("VISA")    // "VISA", "MASTERCARD"
   label              String   @default("Primary Card")
   isFrozen           Boolean  @default(false)
-  dailyLimit         Float    @default(2500.0)
+  dailyLimit         Decimal  @default(2500.00) @db.Decimal(15, 2)
   allowOnline        Boolean  @default(true)
   allowInternational Boolean  @default(false)
   createdAt          DateTime @default(now())

@@ -4,8 +4,15 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.authenticateToken = void 0;
+exports.getJwtSecret = getJwtSecret;
 const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
-const JWT_SECRET = process.env.JWT_SECRET || 'supersecret_bank_key';
+function getJwtSecret() {
+    const secret = process.env.JWT_SECRET;
+    if (!secret || secret.trim().length === 0) {
+        throw new Error('JWT_SECRET environment variable must be set');
+    }
+    return secret;
+}
 const authenticateToken = (req, res, next) => {
     const authHeader = req.headers['authorization'];
     const token = authHeader && authHeader.split(' ')[1];
@@ -13,7 +20,15 @@ const authenticateToken = (req, res, next) => {
         res.status(401).json({ error: 'Access denied' });
         return;
     }
-    jsonwebtoken_1.default.verify(token, JWT_SECRET, (err, user) => {
+    let secret;
+    try {
+        secret = getJwtSecret();
+    }
+    catch {
+        res.status(500).json({ error: 'Authentication service misconfigured' });
+        return;
+    }
+    jsonwebtoken_1.default.verify(token, secret, (err, user) => {
         if (err) {
             res.status(403).json({ error: 'Invalid token' });
             return;

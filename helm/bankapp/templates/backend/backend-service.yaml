@@ -5,6 +5,8 @@ kind: Service
 
 metadata:
   name: {{ include "bankapp.fullname" . }}-backend
+  annotations:
+    alb.ingress.kubernetes.io/healthcheck-path: /health
 
   labels:
     {{- include "bankapp.labels" . | nindent 4 }}

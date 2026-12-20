@@ -1,3 +1,5 @@
+const fs = require('fs');
+const path = require('path');
 const { execSync } = require('child_process');
 
 let dbUrl = process.env.DATABASE_URL;
@@ -13,10 +15,16 @@ if (!dbUrl && process.env.DB_HOST && process.env.DB_USER && process.env.DB_PASSW
 
 if (dbUrl) {
   process.env.DATABASE_URL = dbUrl;
-  console.log('Running Prisma DB Push...');
+  const migrationsDir = path.join(__dirname, 'prisma', 'migrations');
+  const hasMigrations =
+    fs.existsSync(migrationsDir) &&
+    fs.readdirSync(migrationsDir).some((entry) => !entry.startsWith('.'));
+
+  const cmd = hasMigrations ? 'npx prisma migrate deploy' : 'npx prisma db push';
+  console.log(`Running database schema sync (${cmd})...`);
   try {
-    execSync('npx prisma db push --accept-data-loss', { stdio: 'inherit' });
-  } catch (err) {
+    execSync(cmd, { stdio: 'inherit' });
+  } catch {
     console.error('Migration failed');
     process.exit(1);
   }

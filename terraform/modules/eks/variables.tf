@@ -96,6 +96,7 @@ variable "secrets_manager_arn" {
   type        = string
 }
 
+variable "ecr_kms_key_arn" { type = string }
 
 variable "github_user" {
   type    = string

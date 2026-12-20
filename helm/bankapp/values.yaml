@@ -64,9 +64,6 @@ backend:
         stabilizationWindowSeconds: 0
       scaleDown:
         stabilizationWindowSeconds: 300
-externalSecret:
-  enabled: true
-  name: backend-secrets
 ingress:
   enabled: true
   className: alb
@@ -75,7 +72,6 @@ ingress:
     alb.ingress.kubernetes.io/target-type: ip
     alb.ingress.kubernetes.io/healthcheck-protocol: HTTP
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
-    alb.ingress.kubernetes.io/healthcheck-path: /
     alb.ingress.kubernetes.io/success-codes: 200-399
   # host: ""
   frontendPath: /
