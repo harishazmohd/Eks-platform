@@ -61,7 +61,7 @@ resource "aws_iam_role_policy" "external_secrets" {
           "kms:Decrypt"
         ]
 
-        Resource = [var.secrets_manager_arn, var.rds_kms_key_arn]
+        Resource = [var.secrets_manager_arn, var.rds_kms_key_arn, aws_secretsmanager_secret.jwt_secret.arn]
       }
     ]
   })

@@ -89,6 +89,8 @@ externalSecrets:
   portProperty: port
   dbnameProperty: db_name
   passwordProperty: password
+  jwtSecretKey: eks-platform-dev-jwtsecret
+  jwtproperty: jwtsecret
 karpenter:
   enabled: true
   nodeclass:
