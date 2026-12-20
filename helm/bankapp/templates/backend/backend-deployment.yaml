@@ -75,7 +75,7 @@ spec:
 
           envFrom:
             - secretRef:
-                name: {{ .Values.externalSecret.name }}
+                name: {{ .Values.externalSecrets.name }}
 
           readinessProbe:
             httpGet:
