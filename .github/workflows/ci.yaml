@@ -406,13 +406,10 @@ jobs:
           yq -i '.frontend.images.tag = strenv(IMAGE_TAG)' "$FILE"
 
           # Update backend image
-          yq -i '.backend.images.tag = strenv(IMAGE_TAG)' '$FILE'
+          yq -i '.backend.images.tag = strenv(IMAGE_TAG)' "$FILE"
 
           # Validate
-          yq -e \
-            .frontend.images.tag == strenv(IMAGE_TAG) and
-            .backend.images.tag == strenv(IMAGE_TAG)
-            '$FILE' >> /dev/null
+          yq -e '.frontend.images.tag == strenv(IMAGE_TAG) and .backend.images.tag == strenv(IMAGE_TAG)' "$FILE" > /dev/null
 
           echo "Successfully updated frontend and backend image tags to ${IMAGE_TAG}"
 
