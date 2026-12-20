@@ -387,7 +387,9 @@ jobs:
       # UPDATE HELM IMAGE TAGS
       # ----------------------------------------------
 
-      - name: Install YQ
+      - name: Install YQ and Update Image tags
+        env:
+          IMAGE_TAG: ${{env.IMAGE_TAG}}
         run: |
           YQ_VERSION="v4.2.0"
           sudo wget https://github.com/mikefarah/yq/releases/download/${YQ_VERSION}/yq_linux_amd64.tar.gz -O - |\
@@ -396,10 +398,6 @@ jobs:
           sudo chmod +x /usr/local/bin/yq
           yq --version
 
-      - name: Update Helm image tags
-        env:
-          IMAGE_TAG: ${{env.IMAGE_TAG}}
-        run: |
           FILE="helm/bankapp/values.yaml"
 
           # Update frontend image
