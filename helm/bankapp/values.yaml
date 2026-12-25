@@ -5,7 +5,7 @@ frontend:
   replicaCount: 2
   images:
     repository: 020139096715.dkr.ecr.ap-south-1.amazonaws.com/eks-platform-dev-frontend
-    tag: f031aab84cad8c8a65dfcf279bc7fcd858a066cc-1
+    tag: b91bf17e0ef438d20dffffb2433d6b5fb66642f6-1
     pullPolicy: IfNotPresent
   containerPort: 3000
   service:
@@ -37,7 +37,7 @@ backend:
   replicaCount: 2
   images:
     repository: 020139096715.dkr.ecr.ap-south-1.amazonaws.com/eks-platform-dev-backend
-    tag: f031aab84cad8c8a65dfcf279bc7fcd858a066cc-1
+    tag: b91bf17e0ef438d20dffffb2433d6b5fb66642f6-1
     pullPolicy: IfNotPresent
   containerPort: 8080
   service:
