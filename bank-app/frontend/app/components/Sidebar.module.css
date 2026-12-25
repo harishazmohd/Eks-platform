@@ -1,8 +1,8 @@
 .sidebar {
-  width: 270px;
+  width: 248px;
   height: 100vh;
-  background-color: var(--bg-secondary);
-  border-right: 1px solid var(--border-color);
+  background-color: #050505;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   flex-direction: column;
   position: fixed;
@@ -13,7 +13,7 @@
 }
 
 .header {
-  padding: 1.75rem 1.5rem 1.25rem;
+  padding: 1.25rem 1.25rem 0.9rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -22,37 +22,38 @@
 .logo {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
   text-decoration: none;
 }
 
 .logoIconWrapper {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background-color: #6366f1;
-  border: 1px solid #818cf8;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  border: 1px solid #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+  color: #000000;
 }
 
 .logoText {
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  color: var(--text-primary);
+  color: #ffffff;
   letter-spacing: -0.02em;
 }
 
 .badge {
-  font-size: 0.65rem;
+  font-size: 0.6rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.15rem 0.45rem;
-  background-color: rgba(99, 102, 241, 0.15);
-  color: var(--accent-primary);
+  letter-spacing: 0.06em;
+  padding: 0.12rem 0.4rem;
+  background-color: #141414;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 4px;
 }
 
@@ -75,43 +76,43 @@
 }
 
 .lineSidebarHost {
-  padding: 0.5rem 0.5rem 1rem;
+  padding: 0.25rem 0.35rem 0.75rem;
 }
 
 .depositAction {
-  padding: 0 1rem 1rem;
+  padding: 0 1rem 0.85rem;
 }
 
 .quickDepositBtn {
   width: 100%;
-  padding: 0.65rem;
-  background-color: rgba(99, 102, 241, 0.14);
-  border: 1px dashed rgba(99, 102, 241, 0.45);
-  border-radius: 10px;
-  color: var(--text-primary);
-  font-size: 0.825rem;
+  padding: 0.55rem 0.75rem;
+  background-color: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 9px;
+  color: #ffffff;
+  font-size: 0.8rem;
   font-weight: 500;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
   transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
 }
 
 .quickDepositBtn:hover {
-  background-color: rgba(99, 102, 241, 0.24);
-  border-color: #818cf8;
+  background-color: #1c1c1c;
+  border-color: #ffffff;
   transform: translateY(-1px);
 }
 
 .footer {
-  padding: 1.25rem;
-  border-top: 1px solid var(--border-color);
-  background-color: rgba(12, 16, 23, 0.6);
+  padding: 0.95rem 1.1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: #050505;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .userInfo {
@@ -123,17 +124,17 @@
 }
 
 .avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background-color: #4f46e5;
-  border: 1px solid #818cf8;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  border: 1px solid #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 600;
-  font-size: 0.85rem;
-  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: #000000;
   flex-shrink: 0;
 }
 

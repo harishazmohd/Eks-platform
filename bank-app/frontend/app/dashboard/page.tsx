@@ -191,13 +191,13 @@ export default function Dashboard() {
   };
 
   const categoryColors: Record<string, string> = {
-    SALARY: '#10b981',
-    TRANSFER: '#6366f1',
-    GROCERIES: '#f59e0b',
-    UTILITIES: '#ec4899',
-    GENERAL: '#94a3b8',
-    LOAN_DISBURSEMENT: '#06b6d4',
-    LOAN_REPAYMENT: '#f43f5e',
+    SALARY: '#ffffff',
+    TRANSFER: '#d4d4d4',
+    GROCERIES: '#a3a3a3',
+    UTILITIES: '#737373',
+    GENERAL: '#525252',
+    LOAN_DISBURSEMENT: '#e5e5e5',
+    LOAN_REPAYMENT: '#404040',
   };
 
   return (
@@ -225,7 +225,7 @@ export default function Dashboard() {
           <div className={styles.labelRow}>
             <span>Total Liquid Net Worth</span>
             {analytics?.savingsRate ? (
-              <span style={{ color: '#10b981', fontWeight: 600 }}>• {analytics.savingsRate}% Savings Rate</span>
+              <span style={{ color: '#ffffff', fontWeight: 600 }}>• {analytics.savingsRate}% Savings Rate</span>
             ) : null}
           </div>
           <div className={styles.totalAmount}>
@@ -240,7 +240,7 @@ export default function Dashboard() {
             </div>
             <div className={styles.flowMeta}>
               <span className={styles.flowLabel}>Total Inflow</span>
-              <span className={styles.flowValue} style={{ color: '#10b981' }}>
+              <span className={styles.flowValue} style={{ color: '#ffffff' }}>
                 {privacyMode ? '••••••' : `+$${(analytics?.totalInflow || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}`}
               </span>
             </div>
@@ -252,7 +252,7 @@ export default function Dashboard() {
             </div>
             <div className={styles.flowMeta}>
               <span className={styles.flowLabel}>Total Outflow</span>
-              <span className={styles.flowValue} style={{ color: '#f43f5e' }}>
+              <span className={styles.flowValue} style={{ color: '#a3a3a3' }}>
                 {privacyMode ? '••••••' : `-$${(analytics?.totalOutflow || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}`}
               </span>
             </div>
@@ -263,28 +263,28 @@ export default function Dashboard() {
       {/* Quick Action Navigation Bar */}
       <div className={styles.actionsBar}>
         <Link href="/transfer" className={styles.actionBtn}>
-          <div className={styles.actionIconWrapper} style={{ backgroundColor: 'rgba(99, 102, 241, 0.15)', color: '#818cf8' }}>
+          <div className={styles.actionIconWrapper} style={{ backgroundColor: '#141414', color: '#ffffff', border: '1px solid rgba(255,255,255,0.16)' }}>
             <Send size={18} />
           </div>
           <span>Send Money</span>
         </Link>
 
         <button onClick={() => setIsNewAccountModalOpen(true)} className={styles.actionBtn}>
-          <div className={styles.actionIconWrapper} style={{ backgroundColor: 'rgba(16, 185, 129, 0.15)', color: '#34d399' }}>
+          <div className={styles.actionIconWrapper} style={{ backgroundColor: '#141414', color: '#ffffff', border: '1px solid rgba(255,255,255,0.16)' }}>
             <PlusCircle size={18} />
           </div>
           <span>New Account</span>
         </button>
 
         <Link href="/cards" className={styles.actionBtn}>
-          <div className={styles.actionIconWrapper} style={{ backgroundColor: 'rgba(6, 182, 212, 0.15)', color: '#38bdf8' }}>
+          <div className={styles.actionIconWrapper} style={{ backgroundColor: '#141414', color: '#ffffff', border: '1px solid rgba(255,255,255,0.16)' }}>
             <CreditCard size={18} />
           </div>
           <span>Virtual Cards</span>
         </Link>
 
         <Link href="/loans" className={styles.actionBtn}>
-          <div className={styles.actionIconWrapper} style={{ backgroundColor: 'rgba(245, 158, 11, 0.15)', color: '#fbbf24' }}>
+          <div className={styles.actionIconWrapper} style={{ backgroundColor: '#141414', color: '#ffffff', border: '1px solid rgba(255,255,255,0.16)' }}>
             <TrendingUp size={18} />
           </div>
           <span>Instant Credit</span>
@@ -296,7 +296,7 @@ export default function Dashboard() {
         <h2 className={styles.sectionTitle}>Your Portfolios & Accounts</h2>
         <button
           onClick={() => setIsNewAccountModalOpen(true)}
-          style={{ background: 'none', border: 'none', color: '#818cf8', fontSize: '0.825rem', fontWeight: 600, cursor: 'pointer' }}
+          style={{ background: 'none', border: 'none', color: '#ffffff', fontSize: '0.825rem', fontWeight: 600, cursor: 'pointer' }}
         >
           + Open Account
         </button>
@@ -323,7 +323,7 @@ export default function Dashboard() {
                 title="Click to copy account number"
               >
                 {acc.accountNumber}
-                {copiedAcc === acc.accountNumber ? <Check size={13} color="#10b981" /> : <Copy size={13} />}
+                {copiedAcc === acc.accountNumber ? <Check size={13} color="#ffffff" /> : <Copy size={13} />}
               </span>
               <span style={{ fontSize: '0.725rem', color: '#64748b' }}>Active</span>
             </div>
@@ -416,7 +416,7 @@ export default function Dashboard() {
                       className={styles.categoryBarSegment}
                       style={{
                         width: `${cat.percentage}%`,
-                        backgroundColor: categoryColors[cat.category] || '#6366f1',
+                        backgroundColor: categoryColors[cat.category] || '#d4d4d4',
                       }}
                       title={`${cat.category}: ${cat.percentage}%`}
                     />
@@ -429,7 +429,7 @@ export default function Dashboard() {
                       <div className={styles.catLeft}>
                         <span
                           className={styles.catDot}
-                          style={{ backgroundColor: categoryColors[cat.category] || '#6366f1' }}
+                          style={{ backgroundColor: categoryColors[cat.category] || '#d4d4d4' }}
                         />
                         <span className={styles.catName}>{cat.category}</span>
                       </div>
@@ -441,8 +441,8 @@ export default function Dashboard() {
                 </div>
               </>
             ) : (
-              <div style={{ textAlign: 'center', padding: '2rem 1rem', color: '#64748b', fontSize: '0.85rem' }}>
-                <Sparkles size={24} style={{ marginBottom: '0.5rem', color: '#818cf8' }} />
+              <div style={{ textAlign: 'center', padding: '2rem 1rem', color: '#737373', fontSize: '0.85rem' }}>
+                <Sparkles size={24} style={{ marginBottom: '0.5rem', color: '#ffffff' }} />
                 <p>Transfer or spend funds to populate automated category analytics.</p>
               </div>
             )}
@@ -453,24 +453,24 @@ export default function Dashboard() {
       {/* Smart Vaults & Active Cards Row */}
       <div style={{ marginTop: '2.5rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem' }}>
         {/* Vaults Card */}
-        <Card style={{ padding: '1.5rem', backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '20px' }}>
+        <Card style={{ padding: '1.5rem', backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '16px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <div style={{ width: '32px', height: '32px', borderRadius: '8px', backgroundColor: 'rgba(16, 185, 129, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#10b981' }}>
+              <div style={{ width: '32px', height: '32px', borderRadius: '8px', backgroundColor: '#141414', border: '1px solid rgba(255,255,255,0.16)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff' }}>
                 <PiggyBank size={18} />
               </div>
               <h2 style={{ fontSize: '1.05rem', fontWeight: 600, margin: 0, color: '#fff' }}>Savings Vaults</h2>
             </div>
-            <Link href="/cards" style={{ fontSize: '0.8rem', color: '#818cf8', display: 'flex', alignItems: 'center', gap: '0.2rem', fontWeight: 500 }}>
+            <Link href="/cards" style={{ fontSize: '0.8rem', color: '#d4d4d4', display: 'flex', alignItems: 'center', gap: '0.2rem', fontWeight: 500 }}>
               <span>Manage</span>
               <ChevronRight size={14} />
             </Link>
           </div>
 
           {vaults.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '1.5rem 0', color: '#64748b', fontSize: '0.85rem' }}>
+            <div style={{ textAlign: 'center', padding: '1.5rem 0', color: '#737373', fontSize: '0.85rem' }}>
               <p>No active savings vaults yet.</p>
-              <Link href="/cards" style={{ color: '#818cf8', fontWeight: 600, display: 'inline-block', marginTop: '0.5rem' }}>
+              <Link href="/cards" style={{ color: '#ffffff', fontWeight: 600, display: 'inline-block', marginTop: '0.5rem' }}>
                 + Start a Savings Goal
               </Link>
             </div>
@@ -485,18 +485,18 @@ export default function Dashboard() {
                       width={42}
                       height={42}
                       showValue={false}
-                      liquidColor={pct >= 100 ? '#10b981' : '#38bdf8'}
+                      liquidColor={pct >= 100 ? '#ffffff' : '#a3a3a3'}
                       glassColor="rgba(255, 255, 255, 0.14)"
                     />
                     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.825rem' }}>
-                        <span style={{ fontWeight: 500, color: '#f8fafc' }}>{v.name}</span>
-                        <span style={{ fontFamily: 'JetBrains Mono, monospace', color: pct >= 100 ? '#10b981' : '#38bdf8', fontWeight: 600 }}>{pct}%</span>
+                        <span style={{ fontWeight: 500, color: '#ffffff' }}>{v.name}</span>
+                        <span style={{ fontFamily: 'JetBrains Mono, monospace', color: '#ffffff', fontWeight: 600 }}>{pct}%</span>
                       </div>
-                      <div style={{ width: '100%', height: '6px', backgroundColor: 'var(--bg-tertiary)', borderRadius: '9999px', overflow: 'hidden' }}>
-                        <div style={{ height: '100%', width: `${pct}%`, backgroundColor: pct >= 100 ? '#10b981' : '#38bdf8', borderRadius: '9999px' }} />
+                      <div style={{ width: '100%', height: '6px', backgroundColor: '#1a1a1a', borderRadius: '9999px', overflow: 'hidden' }}>
+                        <div style={{ height: '100%', width: `${pct}%`, backgroundColor: pct >= 100 ? '#ffffff' : '#a3a3a3', borderRadius: '9999px' }} />
                       </div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: '#94a3b8' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: '#a3a3a3' }}>
                         <span>Saved: {privacyMode ? '••••' : `$${v.currentAmount.toFixed(2)}`}</span>
                         <span>Target: ${v.targetAmount.toLocaleString()}</span>
                       </div>
@@ -509,15 +509,15 @@ export default function Dashboard() {
         </Card>
 
         {/* Cards Spotlight */}
-        <Card style={{ padding: '1.5rem', backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '20px' }}>
+        <Card style={{ padding: '1.5rem', backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)', borderRadius: '16px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <div style={{ width: '32px', height: '32px', borderRadius: '8px', backgroundColor: 'rgba(99, 102, 241, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#818cf8' }}>
+              <div style={{ width: '32px', height: '32px', borderRadius: '8px', backgroundColor: '#141414', border: '1px solid rgba(255,255,255,0.16)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ffffff' }}>
                 <CreditCard size={18} />
               </div>
               <h2 style={{ fontSize: '1.05rem', fontWeight: 600, margin: 0, color: '#fff' }}>Virtual Cards</h2>
             </div>
-            <Link href="/cards" style={{ fontSize: '0.8rem', color: '#818cf8', display: 'flex', alignItems: 'center', gap: '0.2rem', fontWeight: 500 }}>
+            <Link href="/cards" style={{ fontSize: '0.8rem', color: '#d4d4d4', display: 'flex', alignItems: 'center', gap: '0.2rem', fontWeight: 500 }}>
               <span>View All</span>
               <ChevronRight size={14} />
             </Link>
@@ -525,12 +525,12 @@ export default function Dashboard() {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             {cards.slice(0, 3).map((c) => (
-              <div key={c.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.75rem 1rem', backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-color)', borderRadius: '12px' }}>
+              <div key={c.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.75rem 1rem', backgroundColor: '#050505', border: '1px solid var(--border-color)', borderRadius: '12px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                  <CreditCard size={16} color={c.brand === 'MASTERCARD' ? '#fb923c' : '#818cf8'} />
+                  <CreditCard size={16} color={c.brand === 'MASTERCARD' ? '#d4d4d4' : '#ffffff'} />
                   <div>
                     <div style={{ fontSize: '0.85rem', fontWeight: 600, color: '#fff' }}>{c.label}</div>
-                    <div style={{ fontSize: '0.75rem', fontFamily: 'JetBrains Mono, monospace', color: '#94a3b8' }}>
+                    <div style={{ fontSize: '0.75rem', fontFamily: 'JetBrains Mono, monospace', color: '#737373' }}>
                       •••• {c.cardNumber.slice(-4)}
                     </div>
                   </div>
@@ -543,11 +543,11 @@ export default function Dashboard() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '0.35rem',
-                  backgroundColor: c.isFrozen ? 'rgba(244, 63, 94, 0.15)' : 'rgba(16, 185, 129, 0.15)',
-                  color: c.isFrozen ? '#f43f5e' : '#10b981',
-                  border: c.isFrozen ? '1px solid rgba(244, 63, 94, 0.3)' : '1px solid rgba(16, 185, 129, 0.3)'
+                  backgroundColor: c.isFrozen ? '#141414' : '#ffffff',
+                  color: c.isFrozen ? '#f87171' : '#000000',
+                  border: c.isFrozen ? '1px solid rgba(248, 113, 113, 0.35)' : '1px solid #ffffff'
                 }}>
-                  <StatusMark status={c.isFrozen ? 'failed' : 'done'} size={11} doneColor="#10b981" errorColor="#f43f5e" />
+                  <StatusMark status={c.isFrozen ? 'failed' : 'done'} size={11} doneColor="#000000" errorColor="#f87171" />
                   {c.isFrozen ? 'Frozen' : 'Active'}
                 </span>
               </div>
@@ -571,8 +571,8 @@ export default function Dashboard() {
               onChange={(e) => setNewAccType(e.target.value)}
               style={{
                 padding: '0.75rem',
-                backgroundColor: '#0c1017',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                backgroundColor: '#0a0a0a',
+                border: '1px solid rgba(255, 255, 255, 0.14)',
                 borderRadius: '10px',
                 color: '#fff',
                 fontSize: '0.9rem'
@@ -599,8 +599,8 @@ export default function Dashboard() {
                 style={{
                   width: '100%',
                   padding: '0.75rem 1rem 0.75rem 2rem',
-                  backgroundColor: '#0c1017',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
+                  backgroundColor: '#0a0a0a',
+                  border: '1px solid rgba(255, 255, 255, 0.14)',
                   borderRadius: '10px',
                   color: '#fff',
                   fontSize: '1rem',

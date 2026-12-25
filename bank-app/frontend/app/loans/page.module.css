@@ -43,7 +43,7 @@
 }
 
 .cardIcon {
-  color: #fbbf24;
+  color: #ffffff;
 }
 
 .cardDesc {
@@ -87,7 +87,7 @@
 }
 
 .calcValAccent {
-  color: #38bdf8;
+  color: #ffffff;
 }
 
 .tenurePills {
@@ -110,9 +110,9 @@
 }
 
 .tenureBtnActive {
-  background-color: rgba(99, 102, 241, 0.2);
-  border-color: #6366f1;
-  color: #ffffff;
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
   font-weight: 600;
 }
 
@@ -163,8 +163,8 @@
 }
 
 .amountInput:focus {
-  border-color: var(--accent-primary);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+  border-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.14);
 }
 
 .error {
@@ -180,9 +180,9 @@
 .success {
   padding: 0.75rem 1rem;
   border-radius: 10px;
-  background-color: var(--accent-success-light);
-  border: 1px solid rgba(16, 185, 129, 0.25);
-  color: var(--accent-success);
+  background-color: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
   font-size: 0.85rem;
   text-align: center;
 }
@@ -245,21 +245,21 @@
 }
 
 .statusapproved {
-  background-color: var(--accent-success-light);
-  color: var(--accent-success);
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid #ffffff;
 }
 
 .statuspending {
-  background-color: var(--accent-warning-light);
-  color: var(--accent-warning);
-  border: 1px solid rgba(245, 158, 11, 0.3);
+  background-color: #141414;
+  color: #d4d4d4;
+  border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .statuspaid {
-  background-color: rgba(99, 102, 241, 0.15);
-  color: #818cf8;
-  border: 1px solid rgba(99, 102, 241, 0.3);
+  background-color: #141414;
+  color: #a3a3a3;
+  border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .loanMeta {

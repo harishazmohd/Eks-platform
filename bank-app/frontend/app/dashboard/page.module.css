@@ -27,9 +27,9 @@
 
 /* Net Worth Overview Card */
 .overviewCard {
-  background-color: #0c1017;
-  border: 1px solid rgba(99, 102, 241, 0.28);
-  border-radius: 20px;
+  background-color: #0a0a0a;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
   padding: 2rem;
   margin-bottom: 2rem;
   display: flex;
@@ -37,7 +37,7 @@
   align-items: center;
   gap: 2rem;
   flex-wrap: wrap;
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), var(--glass-highlight);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.65);
 }
 
 .netWorthSection {
@@ -150,9 +150,9 @@
 
 .actionBtn:hover {
   background-color: var(--bg-tertiary);
-  border-color: rgba(99, 102, 241, 0.35);
+  border-color: rgba(255, 255, 255, 0.35);
   transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
 }
 
 .actionIconWrapper {
@@ -296,9 +296,9 @@
 }
 
 .addAccountCard:hover {
-  background-color: rgba(99, 102, 241, 0.05);
-  border-color: rgba(99, 102, 241, 0.4);
-  color: var(--accent-primary);
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
 }
 
 /* Dashboard Two-Column Grid */

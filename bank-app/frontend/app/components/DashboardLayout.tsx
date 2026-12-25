@@ -108,7 +108,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className={styles.layout}>
       <div className={styles.dotBackground}>
-        <DotGrid baseColor="#161f30" activeColor="#6366f1" proximity={100} opacity={0.4} />
+        <DotGrid baseColor="#262626" activeColor="#ffffff" proximity={90} opacity={0.35} />
       </div>
       {mobileMenuOpen && (
         <div
@@ -145,10 +145,12 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
                 checked={privacyMode}
                 onChange={togglePrivacyMode}
                 label={privacyMode ? 'Privacy On' : 'Privacy'}
-                trackColor="#131924"
-                trackOnColor="#6366f1"
-                width={42}
-                height={24}
+                trackColor="#171717"
+                trackOnColor="#ffffff"
+                thumbColor="#a3a3a3"
+                thumbOnColor="#000000"
+                width={40}
+                height={22}
                 ariaLabel="Toggle privacy mode"
               />
             </div>

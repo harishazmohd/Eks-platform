@@ -45,13 +45,13 @@ export default function AnalyticsPage() {
   }, [token, refreshTrigger]);
 
   const categoryColors: Record<string, string> = {
-    SALARY: '#10b981',
-    TRANSFER: '#6366f1',
-    GROCERIES: '#f59e0b',
-    UTILITIES: '#ec4899',
-    GENERAL: '#94a3b8',
-    LOAN_DISBURSEMENT: '#06b6d4',
-    LOAN_REPAYMENT: '#f43f5e',
+    SALARY: '#ffffff',
+    TRANSFER: '#d4d4d4',
+    GROCERIES: '#a3a3a3',
+    UTILITIES: '#737373',
+    GENERAL: '#525252',
+    LOAN_DISBURSEMENT: '#e5e5e5',
+    LOAN_REPAYMENT: '#404040',
   };
 
   // Simulated 5-month Cashflow comparison
@@ -79,11 +79,11 @@ export default function AnalyticsPage() {
         <div className={styles.kpiCard}>
           <div className={styles.kpiHeader}>
             <span className={styles.kpiLabel}>Net Savings Rate</span>
-            <div className={styles.kpiIconWrapper} style={{ backgroundColor: 'rgba(99, 102, 241, 0.15)', color: '#818cf8' }}>
+            <div className={styles.kpiIconWrapper} style={{ backgroundColor: '#141414', color: '#ffffff', border: '1px solid rgba(255,255,255,0.14)' }}>
               <Percent size={16} />
             </div>
           </div>
-          <div className={styles.kpiValue} style={{ color: '#818cf8' }}>
+          <div className={styles.kpiValue} style={{ color: '#ffffff' }}>
             {data ? <CountUp to={data.savingsRate} decimals={1} suffix="%" duration={1.1} /> : '—'}
           </div>
           <span className={styles.kpiFooter}>High efficiency tier</span>
@@ -92,11 +92,11 @@ export default function AnalyticsPage() {
         <div className={styles.kpiCard}>
           <div className={styles.kpiHeader}>
             <span className={styles.kpiLabel}>Total Inflow</span>
-            <div className={styles.kpiIconWrapper} style={{ backgroundColor: 'rgba(16, 185, 129, 0.15)', color: '#34d399' }}>
+            <div className={styles.kpiIconWrapper} style={{ backgroundColor: '#141414', color: '#ffffff', border: '1px solid rgba(255,255,255,0.14)' }}>
               <TrendingUp size={16} />
             </div>
           </div>
-          <div className={styles.kpiValue} style={{ color: '#34d399' }}>
+          <div className={styles.kpiValue} style={{ color: '#ffffff' }}>
             {privacyMode ? '••••••' : <CountUp to={data?.totalInflow || 0} prefix="$" decimals={2} separator="," duration={1.1} />}
           </div>
           <span className={styles.kpiFooter}>Deposits & Transfers In</span>
@@ -105,11 +105,11 @@ export default function AnalyticsPage() {
         <div className={styles.kpiCard}>
           <div className={styles.kpiHeader}>
             <span className={styles.kpiLabel}>Total Outflow</span>
-            <div className={styles.kpiIconWrapper} style={{ backgroundColor: 'rgba(244, 63, 94, 0.15)', color: '#f43f5e' }}>
+            <div className={styles.kpiIconWrapper} style={{ backgroundColor: '#141414', color: '#a3a3a3', border: '1px solid rgba(255,255,255,0.14)' }}>
               <TrendingDown size={16} />
             </div>
           </div>
-          <div className={styles.kpiValue} style={{ color: '#f43f5e' }}>
+          <div className={styles.kpiValue} style={{ color: '#a3a3a3' }}>
             {privacyMode ? '••••••' : <CountUp to={data?.totalOutflow || 0} prefix="$" decimals={2} separator="," duration={1.1} />}
           </div>
           <span className={styles.kpiFooter}>Debits & Transfers Out</span>
@@ -118,11 +118,11 @@ export default function AnalyticsPage() {
         <div className={styles.kpiCard}>
           <div className={styles.kpiHeader}>
             <span className={styles.kpiLabel}>Net Retention</span>
-            <div className={styles.kpiIconWrapper} style={{ backgroundColor: 'rgba(6, 182, 212, 0.15)', color: '#38bdf8' }}>
+            <div className={styles.kpiIconWrapper} style={{ backgroundColor: '#141414', color: '#ffffff', border: '1px solid rgba(255,255,255,0.14)' }}>
               <PiggyBank size={16} />
             </div>
           </div>
-          <div className={styles.kpiValue} style={{ color: '#38bdf8' }}>
+          <div className={styles.kpiValue} style={{ color: '#e5e5e5' }}>
             {privacyMode ? '••••••' : <CountUp to={data?.netSavings || 0} prefix="$" decimals={2} separator="," duration={1.1} />}
           </div>
           <span className={styles.kpiFooter}>Positive capital growth</span>
@@ -162,11 +162,11 @@ export default function AnalyticsPage() {
 
           <div className={styles.chartLegend}>
             <div>
-              <span className={styles.legendDot} style={{ backgroundColor: '#10b981' }} />
+              <span className={styles.legendDot} style={{ backgroundColor: '#ffffff' }} />
               <span>Capital Inflow</span>
             </div>
             <div>
-              <span className={styles.legendDot} style={{ backgroundColor: '#f43f5e' }} />
+              <span className={styles.legendDot} style={{ backgroundColor: '#525252' }} />
               <span>Capital Outflow</span>
             </div>
           </div>
@@ -182,7 +182,7 @@ export default function AnalyticsPage() {
               {data.categoryBreakdown.map((item) => (
                 <div key={item.category} className={styles.catRow}>
                   <div className={styles.catHeader}>
-                    <span style={{ color: '#f8fafc', fontWeight: 500 }}>{item.category}</span>
+                    <span style={{ color: '#ffffff', fontWeight: 500 }}>{item.category}</span>
                     <span style={{ fontFamily: 'JetBrains Mono, monospace', fontWeight: 600 }}>
                       {privacyMode ? '••••' : `$${item.amount.toFixed(2)} (${item.percentage}%)`}
                     </span>
@@ -192,7 +192,7 @@ export default function AnalyticsPage() {
                       className={styles.catBarFill}
                       style={{
                         width: `${item.percentage}%`,
-                        backgroundColor: categoryColors[item.category] || '#6366f1'
+                        backgroundColor: categoryColors[item.category] || '#d4d4d4'
                       }}
                     />
                   </div>
@@ -200,8 +200,8 @@ export default function AnalyticsPage() {
               ))}
             </div>
           ) : (
-            <div style={{ padding: '2.5rem 1rem', textAlign: 'center', color: '#64748b' }}>
-              <Sparkles size={24} style={{ color: '#818cf8', marginBottom: '0.5rem' }} />
+            <div style={{ padding: '2.5rem 1rem', textAlign: 'center', color: '#737373' }}>
+              <Sparkles size={24} style={{ color: '#ffffff', marginBottom: '0.5rem' }} />
               <p>Execute transactions to automatically populate live spending categories.</p>
             </div>
           )}
@@ -229,11 +229,12 @@ export default function AnalyticsPage() {
             gap: '0.4rem',
             padding: '0.5rem 0.85rem',
             borderRadius: '10px',
-            backgroundColor: 'rgba(255, 255, 255, 0.05)',
+            backgroundColor: '#141414',
+            border: '1px solid rgba(255,255,255,0.14)',
             fontSize: '0.8rem',
-            color: '#34d399'
+            color: '#ffffff'
           }}>
-            <StatusMark status="done" doneColor="#10b981" size={14} />
+            <StatusMark status="done" doneColor="#ffffff" size={14} />
             <span>Top 2% Saver</span>
           </div>
           <div style={{
@@ -242,11 +243,12 @@ export default function AnalyticsPage() {
             gap: '0.4rem',
             padding: '0.5rem 0.85rem',
             borderRadius: '10px',
-            backgroundColor: 'rgba(255, 255, 255, 0.05)',
+            backgroundColor: '#141414',
+            border: '1px solid rgba(255,255,255,0.14)',
             fontSize: '0.8rem',
-            color: '#38bdf8'
+            color: '#e5e5e5'
           }}>
-            <StatusMark status="done" doneColor="#38bdf8" size={14} />
+            <StatusMark status="done" doneColor="#ffffff" size={14} />
             <span>Zero Debt Default Risk</span>
           </div>
         </div>

@@ -270,10 +270,10 @@ export default function Transfer() {
               value={activeTab}
               equalSlots
               size="md"
-              trackColor="#131924"
-              thumbColor="#6366f1"
-              textColor="#94a3b8"
-              activeTextColor="#ffffff"
+              trackColor="#141414"
+              thumbColor="#ffffff"
+              textColor="#a3a3a3"
+              activeTextColor="#000000"
               items={[
                 { value: 'TRANSFER', label: 'P2P Transfer', icon: <Send size={15} /> },
                 { value: 'BILL_PAY', label: 'Bill Pay & Utilities', icon: <Receipt size={15} /> },
@@ -326,7 +326,7 @@ export default function Transfer() {
               <div className={styles.formGroup} style={{ position: 'relative' }}>
                 <label>
                   <span>Recipient Account or Name</span>
-                  <span style={{ fontSize: '0.75rem', color: '#6366f1' }}>Live Search Enabled</span>
+                  <span style={{ fontSize: '0.75rem', color: '#d4d4d4' }}>Live Search Enabled</span>
                 </label>
                 <input
                   type="text"
@@ -387,9 +387,9 @@ export default function Transfer() {
                       style={{
                         padding: '0.75rem',
                         borderRadius: '10px',
-                        border: toAccountNumber === biller.acc ? '1px solid #6366f1' : '1px solid rgba(255, 255, 255, 0.08)',
-                        backgroundColor: toAccountNumber === biller.acc ? 'rgba(99, 102, 241, 0.15)' : 'rgba(255, 255, 255, 0.02)',
-                        color: '#f8fafc',
+                        border: toAccountNumber === biller.acc ? '1px solid #ffffff' : '1px solid rgba(255, 255, 255, 0.1)',
+                        backgroundColor: toAccountNumber === biller.acc ? '#1a1a1a' : '#0a0a0a',
+                        color: '#ffffff',
                         fontSize: '0.8rem',
                         fontWeight: 500,
                         textAlign: 'left',
@@ -399,7 +399,7 @@ export default function Transfer() {
                         gap: '0.5rem'
                       }}
                     >
-                      <Building size={14} color="#38bdf8" />
+                      <Building size={14} color="#d4d4d4" />
                       <span>{biller.name}</span>
                     </button>
                   ))}
@@ -418,7 +418,7 @@ export default function Transfer() {
                     style={{
                       background: 'none',
                       border: 'none',
-                      color: showSplitCalc ? '#818cf8' : '#94a3b8',
+                      color: showSplitCalc ? '#ffffff' : '#a3a3a3',
                       fontSize: '0.75rem',
                       display: 'flex',
                       alignItems: 'center',
@@ -438,7 +438,7 @@ export default function Transfer() {
                 <div className={styles.splitBillPanel}>
                   <div className={styles.splitBillHeader}>
                     <span className={styles.splitBillTitle}>
-                      <Users size={14} color="#818cf8" />
+                      <Users size={14} color="#ffffff" />
                       <span>Split Expense Calculator</span>
                     </span>
                     <button
@@ -484,9 +484,9 @@ export default function Transfer() {
                         style={{
                           padding: '0.25rem 0.5rem',
                           borderRadius: '6px',
-                          border: splitTip === t ? '1px solid #6366f1' : '1px solid rgba(255, 255, 255, 0.1)',
-                          backgroundColor: splitTip === t ? 'rgba(99, 102, 241, 0.2)' : 'transparent',
-                          color: splitTip === t ? '#818cf8' : '#94a3b8',
+                          border: splitTip === t ? '1px solid #ffffff' : '1px solid rgba(255, 255, 255, 0.14)',
+                          backgroundColor: splitTip === t ? '#ffffff' : 'transparent',
+                          color: splitTip === t ? '#000000' : '#a3a3a3',
                           fontSize: '0.75rem',
                           cursor: 'pointer'
                         }}
@@ -509,8 +509,8 @@ export default function Transfer() {
                         }}
                         style={{
                           padding: '0.4rem 0.75rem',
-                          backgroundColor: '#6366f1',
-                          color: '#fff',
+                          backgroundColor: '#ffffff',
+                          color: '#000000',
                           border: 'none',
                           borderRadius: '6px',
                           fontSize: '0.75rem',
@@ -554,7 +554,7 @@ export default function Transfer() {
                     type="button"
                     onClick={() => setAmount(selectedAccount.balance.toFixed(2))}
                     className={styles.chip}
-                    style={{ color: '#818cf8', borderColor: 'rgba(99, 102, 241, 0.4)' }}
+                    style={{ color: '#ffffff', borderColor: 'rgba(255, 255, 255, 0.35)' }}
                   >
                     Max
                   </button>

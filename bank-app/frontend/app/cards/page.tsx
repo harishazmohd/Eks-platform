@@ -425,13 +425,13 @@ export default function CardsAndVaults() {
           </div>
           {actionMessage && (
             <div style={{
-              backgroundColor: 'rgba(16, 185, 129, 0.15)',
-              border: '1px solid rgba(16, 185, 129, 0.3)',
-              color: '#10b981',
+              backgroundColor: '#ffffff',
+              border: '1px solid #ffffff',
+              color: '#000000',
               padding: '0.5rem 1rem',
               borderRadius: '8px',
               fontSize: '0.85rem',
-              fontWeight: 500,
+              fontWeight: 600,
               display: 'flex',
               alignItems: 'center',
               gap: '0.5rem'
@@ -472,8 +472,8 @@ export default function CardsAndVaults() {
         <div className={styles.cardCol}>
           {currentCard && (
             <ElectricBorder
-              color={currentCard.isFrozen ? '#f43f5e' : currentCard.brand === 'MASTERCARD' ? '#fb923c' : '#6366f1'}
-              glowColor={currentCard.isFrozen ? '#f43f5e' : '#38bdf8'}
+              color={currentCard.isFrozen ? '#f87171' : '#ffffff'}
+              glowColor={currentCard.isFrozen ? '#f87171' : '#a3a3a3'}
               borderRadius={22}
               speed={0.95}
               active={!currentCard.isFrozen}
@@ -485,7 +485,7 @@ export default function CardsAndVaults() {
               >
                 <div className={styles.cardTop}>
                   <div className={styles.cardBrand}>
-                    <CreditCard size={20} color={currentCard.brand === 'MASTERCARD' ? '#fb923c' : '#818cf8'} />
+                    <CreditCard size={20} color="#ffffff" />
                     <span>{currentCard.label}</span>
                   </div>
                   <span
@@ -494,7 +494,7 @@ export default function CardsAndVaults() {
                     }`}
                     style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
                   >
-                    <StatusMark status={currentCard.isFrozen ? 'failed' : 'done'} size={11} doneColor="#10b981" errorColor="#f43f5e" />
+                    <StatusMark status={currentCard.isFrozen ? 'failed' : 'done'} size={11} doneColor="#ffffff" errorColor="#f87171" />
                     {currentCard.isFrozen ? 'Frozen' : 'Active'}
                   </span>
                 </div>
@@ -547,9 +547,9 @@ export default function CardsAndVaults() {
                 setTimeout(() => setCopiedNumber(false), 2000);
               }}
               width={420}
-              background="#0c1017"
-              color="#f8fafc"
-              accent="#6366f1"
+              background="#0a0a0a"
+              color="#ffffff"
+              accent="#ffffff"
             />
           )}
 
@@ -561,7 +561,7 @@ export default function CardsAndVaults() {
                 onClick={handleCopyCard}
                 style={{ fontSize: '0.825rem' }}
               >
-                {copiedNumber ? <Check size={15} color="#10b981" /> : <Copy size={15} />}
+                {copiedNumber ? <Check size={15} color="#ffffff" /> : <Copy size={15} />}
                 <span>{copiedNumber ? 'Copied Number!' : 'Copy Card Number'}</span>
               </Button>
               <Button
@@ -612,8 +612,10 @@ export default function CardsAndVaults() {
                 <SquishSwitch
                   checked={currentCard.isFrozen}
                   onChange={handleToggleFreeze}
-                  trackColor="#131924"
-                  trackOnColor="#f43f5e"
+                  trackColor="#171717"
+                  trackOnColor="#f87171"
+                  thumbColor="#a3a3a3"
+                  thumbOnColor="#000000"
                   ariaLabel="Toggle card freeze"
                 />
               </div>
@@ -622,7 +624,7 @@ export default function CardsAndVaults() {
               <div className={styles.controlItem}>
                 <div className={styles.controlLeft}>
                   <div className={styles.controlIconWrapper}>
-                    <ShoppingCart size={18} color="#818cf8" />
+                    <ShoppingCart size={18} color="#ffffff" />
                   </div>
                   <div className={styles.controlMeta}>
                     <span className={styles.controlName}>Online E-Commerce</span>
@@ -632,8 +634,10 @@ export default function CardsAndVaults() {
                 <SquishSwitch
                   checked={currentCard.allowOnline}
                   onChange={(next) => handleUpdateCardSettings({ allowOnline: next })}
-                  trackColor="#131924"
-                  trackOnColor="#6366f1"
+                  trackColor="#171717"
+                  trackOnColor="#ffffff"
+                  thumbColor="#a3a3a3"
+                  thumbOnColor="#000000"
                   ariaLabel="Toggle online transactions"
                 />
               </div>
@@ -642,7 +646,7 @@ export default function CardsAndVaults() {
               <div className={styles.controlItem}>
                 <div className={styles.controlLeft}>
                   <div className={styles.controlIconWrapper}>
-                    <Globe size={18} color="#38bdf8" />
+                    <Globe size={18} color="#ffffff" />
                   </div>
                   <div className={styles.controlMeta}>
                     <span className={styles.controlName}>International Usage</span>
@@ -652,8 +656,10 @@ export default function CardsAndVaults() {
                 <SquishSwitch
                   checked={currentCard.allowInternational}
                   onChange={(next) => handleUpdateCardSettings({ allowInternational: next })}
-                  trackColor="#131924"
-                  trackOnColor="#38bdf8"
+                  trackColor="#171717"
+                  trackOnColor="#ffffff"
+                  thumbColor="#a3a3a3"
+                  thumbOnColor="#000000"
                   ariaLabel="Toggle international usage"
                 />
               </div>
@@ -672,10 +678,10 @@ export default function CardsAndVaults() {
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.85rem', fontWeight: 600 }}>
-                    <Sliders size={16} color="#fbbf24" />
+                    <Sliders size={16} color="#ffffff" />
                     <span>Daily Spending Cap</span>
                   </div>
-                  <span style={{ fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, color: '#f8fafc' }}>
+                  <span style={{ fontFamily: 'JetBrains Mono, monospace', fontWeight: 700, color: '#ffffff' }}>
                     ${currentCard.dailyLimit.toLocaleString()}
                   </span>
                 </div>
@@ -686,8 +692,8 @@ export default function CardsAndVaults() {
                   step={250}
                   bars={24}
                   height={38}
-                  fillColor="#6366f1"
-                  trackColor="#1a2232"
+                  fillColor="#ffffff"
+                  trackColor="#262626"
                   showValue={false}
                   ariaLabel="Daily spending cap slider"
                   onChange={(val) => {
@@ -732,7 +738,7 @@ export default function CardsAndVaults() {
             borderRadius: '16px',
             color: '#94a3b8'
           }}>
-            <PiggyBank size={36} color="#6366f1" style={{ margin: '0 auto 0.75rem' }} />
+            <PiggyBank size={36} color="#ffffff" style={{ margin: '0 auto 0.75rem' }} />
             <h3 style={{ color: '#fff', fontSize: '1.1rem', marginBottom: '0.25rem' }}>No Active Vaults</h3>
             <p style={{ fontSize: '0.85rem', marginBottom: '1rem' }}>Create a targeted savings vault to track your financial goals.</p>
             <Button size="sm" onClick={() => setIsNewVaultModalOpen(true)}>Create Your First Vault</Button>
@@ -750,7 +756,7 @@ export default function CardsAndVaults() {
                         width={44}
                         height={44}
                         showValue={false}
-                        liquidColor={percentage >= 100 ? '#10b981' : '#38bdf8'}
+                        liquidColor={percentage >= 100 ? '#ffffff' : '#a3a3a3'}
                         glassColor="rgba(255, 255, 255, 0.14)"
                       />
                       <span className={styles.vaultName}>{vault.name}</span>
@@ -759,7 +765,7 @@ export default function CardsAndVaults() {
                       style={{
                         fontSize: '0.75rem',
                         fontWeight: 700,
-                        color: percentage >= 100 ? '#10b981' : '#38bdf8',
+                        color: '#ffffff',
                         fontFamily: 'JetBrains Mono, monospace'
                       }}
                     >
@@ -797,7 +803,7 @@ export default function CardsAndVaults() {
                         setIsDepositVaultModalOpen(true);
                       }}
                     >
-                      <ArrowDownRight size={13} color="#10b981" />
+                      <ArrowDownRight size={13} color="#ffffff" />
                       <span>Deposit</span>
                     </button>
                     <button
@@ -809,7 +815,7 @@ export default function CardsAndVaults() {
                         setIsWithdrawVaultModalOpen(true);
                       }}
                     >
-                      <ArrowUpRight size={13} color="#38bdf8" />
+                      <ArrowUpRight size={13} color="#a3a3a3" />
                       <span>Withdraw</span>
                     </button>
                     <HoldButton
@@ -851,7 +857,7 @@ export default function CardsAndVaults() {
               required
               style={{
                 padding: '0.75rem 1rem',
-                backgroundColor: '#0c1017',
+                backgroundColor: '#0a0a0a',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
                 borderRadius: '10px',
                 color: '#fff',
@@ -869,9 +875,9 @@ export default function CardsAndVaults() {
                 style={{
                   padding: '0.75rem',
                   borderRadius: '10px',
-                  border: newCardBrand === 'VISA' ? '1px solid #6366f1' : '1px solid rgba(255, 255, 255, 0.1)',
-                  backgroundColor: newCardBrand === 'VISA' ? 'rgba(99, 102, 241, 0.15)' : '#0c1017',
-                  color: '#fff',
+                  border: newCardBrand === 'VISA' ? '1px solid #ffffff' : '1px solid rgba(255, 255, 255, 0.12)',
+                  backgroundColor: newCardBrand === 'VISA' ? '#ffffff' : '#0a0a0a',
+                  color: newCardBrand === 'VISA' ? '#000000' : '#ffffff',
                   fontWeight: 600,
                   cursor: 'pointer'
                 }}
@@ -884,9 +890,9 @@ export default function CardsAndVaults() {
                 style={{
                   padding: '0.75rem',
                   borderRadius: '10px',
-                  border: newCardBrand === 'MASTERCARD' ? '1px solid #6366f1' : '1px solid rgba(255, 255, 255, 0.1)',
-                  backgroundColor: newCardBrand === 'MASTERCARD' ? 'rgba(99, 102, 241, 0.15)' : '#0c1017',
-                  color: '#fff',
+                  border: newCardBrand === 'MASTERCARD' ? '1px solid #ffffff' : '1px solid rgba(255, 255, 255, 0.12)',
+                  backgroundColor: newCardBrand === 'MASTERCARD' ? '#ffffff' : '#0a0a0a',
+                  color: newCardBrand === 'MASTERCARD' ? '#000000' : '#ffffff',
                   fontWeight: 600,
                   cursor: 'pointer'
                 }}
@@ -907,7 +913,7 @@ export default function CardsAndVaults() {
               required
               style={{
                 padding: '0.75rem 1rem',
-                backgroundColor: '#0c1017',
+                backgroundColor: '#0a0a0a',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
                 borderRadius: '10px',
                 color: '#fff',
@@ -946,7 +952,7 @@ export default function CardsAndVaults() {
               required
               style={{
                 padding: '0.75rem 1rem',
-                backgroundColor: '#0c1017',
+                backgroundColor: '#0a0a0a',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
                 borderRadius: '10px',
                 color: '#fff',
@@ -962,7 +968,7 @@ export default function CardsAndVaults() {
               onChange={(e) => setVaultCategory(e.target.value)}
               style={{
                 padding: '0.75rem 1rem',
-                backgroundColor: '#0c1017',
+                backgroundColor: '#0a0a0a',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
                 borderRadius: '10px',
                 color: '#fff',
@@ -992,7 +998,7 @@ export default function CardsAndVaults() {
                 style={{
                   width: '100%',
                   padding: '0.75rem 1rem 0.75rem 2rem',
-                  backgroundColor: '#0c1017',
+                  backgroundColor: '#0a0a0a',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
                   borderRadius: '10px',
                   color: '#fff',
@@ -1016,7 +1022,7 @@ export default function CardsAndVaults() {
                 style={{
                   width: '100%',
                   padding: '0.75rem 1rem 0.75rem 2rem',
-                  backgroundColor: '#0c1017',
+                  backgroundColor: '#0a0a0a',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
                   borderRadius: '10px',
                   color: '#fff',
@@ -1035,7 +1041,7 @@ export default function CardsAndVaults() {
                 onChange={(e) => setVaultFundingAccount(e.target.value)}
                 style={{
                   padding: '0.75rem 1rem',
-                  backgroundColor: '#0c1017',
+                  backgroundColor: '#0a0a0a',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
                   borderRadius: '10px',
                   color: '#fff'
@@ -1077,7 +1083,7 @@ export default function CardsAndVaults() {
               onChange={(e) => setVaultActionAccount(e.target.value)}
               style={{
                 padding: '0.75rem 1rem',
-                backgroundColor: '#0c1017',
+                backgroundColor: '#0a0a0a',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
                 borderRadius: '10px',
                 color: '#fff'
@@ -1103,7 +1109,7 @@ export default function CardsAndVaults() {
               required
               style={{
                 padding: '0.75rem 1rem',
-                backgroundColor: '#0c1017',
+                backgroundColor: '#0a0a0a',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
                 borderRadius: '10px',
                 color: '#fff',
@@ -1139,7 +1145,7 @@ export default function CardsAndVaults() {
               onChange={(e) => setVaultActionAccount(e.target.value)}
               style={{
                 padding: '0.75rem 1rem',
-                backgroundColor: '#0c1017',
+                backgroundColor: '#0a0a0a',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
                 borderRadius: '10px',
                 color: '#fff'
@@ -1166,7 +1172,7 @@ export default function CardsAndVaults() {
               required
               style={{
                 padding: '0.75rem 1rem',
-                backgroundColor: '#0c1017',
+                backgroundColor: '#0a0a0a',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
                 borderRadius: '10px',
                 color: '#fff',

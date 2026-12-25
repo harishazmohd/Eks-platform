@@ -61,15 +61,18 @@ export function Sidebar({ onOpenDeposit, mobileOpen = false, onCloseMobile }: Si
             key={pathname}
             items={navItems.map((i) => i.name)}
             defaultActive={activeIndex >= 0 ? activeIndex : null}
-            accentColor="#818cf8"
-            textColor="#94a3b8"
-            markerColor="#6366f1"
+            accentColor="#ffffff"
+            textColor="#737373"
+            markerColor="#333333"
             showIndex
             showMarker
-            fontSize={14}
-            itemGap={18}
-            maxShift={12}
-            proximityRadius={100}
+            markerLength={20}
+            markerGap={8}
+            tickScale={0.45}
+            fontSize={0.9}
+            itemGap={14}
+            maxShift={8}
+            proximityRadius={72}
             onItemClick={(idx) => {
               const target = navItems[idx];
               if (target) {
@@ -106,7 +109,7 @@ export function Sidebar({ onOpenDeposit, mobileOpen = false, onCloseMobile }: Si
           <div className={styles.userDetails}>
             <span className={styles.userName}>{user?.name || user?.email?.split('@')[0] || 'User'}</span>
             <span className={styles.userStatus}>
-              <StatusMark status="done" doneColor="#10b981" size={12} />
+              <StatusMark status="done" doneColor="#ffffff" size={11} />
               Active Member
             </span>
           </div>

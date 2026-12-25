@@ -1,42 +1,42 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
-  /* Surfaces & Backgrounds */
-  --bg-primary: #06080d;
-  --bg-secondary: #0c1017;
-  --bg-tertiary: #131924;
-  --bg-elevated: #1a2232;
+  /* Surfaces & Backgrounds — Minimalist Black & White */
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --bg-tertiary: #121212;
+  --bg-elevated: #1a1a1a;
   
   /* Text */
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-primary: #ffffff;
+  --text-secondary: #a3a3a3;
+  --text-muted: #737373;
   
-  /* Accent Colors */
-  --accent-primary: #6366f1;
-  --accent-primary-hover: #4f46e5;
-  --accent-primary-light: rgba(99, 102, 241, 0.12);
-  --accent-cyan: #06b6d4;
-  --accent-cyan-light: rgba(6, 182, 212, 0.12);
-  --accent-success: #10b981;
-  --accent-success-light: rgba(16, 185, 129, 0.12);
-  --accent-danger: #f43f5e;
-  --accent-danger-light: rgba(244, 63, 94, 0.12);
-  --accent-warning: #f59e0b;
-  --accent-warning-light: rgba(245, 158, 11, 0.12);
+  /* Accent Colors — Monochrome Hierarchy */
+  --accent-primary: #ffffff;
+  --accent-primary-hover: #e5e5e5;
+  --accent-primary-light: rgba(255, 255, 255, 0.1);
+  --accent-cyan: #d4d4d4;
+  --accent-cyan-light: rgba(255, 255, 255, 0.08);
+  --accent-success: #ffffff;
+  --accent-success-light: rgba(255, 255, 255, 0.08);
+  --accent-danger: #f87171;
+  --accent-danger-light: rgba(248, 113, 113, 0.1);
+  --accent-warning: #d4d4d4;
+  --accent-warning-light: rgba(255, 255, 255, 0.08);
   
-  /* Borders & Glass */
-  --border-color: rgba(255, 255, 255, 0.08);
-  --border-focus: rgba(99, 102, 241, 0.5);
-  --card-bg: rgba(12, 16, 23, 0.72);
-  --glass-border: rgba(255, 255, 255, 0.09);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  /* Borders & Surfaces */
+  --border-color: rgba(255, 255, 255, 0.12);
+  --border-focus: rgba(255, 255, 255, 0.5);
+  --card-bg: #0a0a0a;
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   
   /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 12px 32px -4px rgba(0, 0, 0, 0.45);
-  --shadow-glow: 0 0 25px -5px rgba(99, 102, 241, 0.25);
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 32px -4px rgba(0, 0, 0, 0.65);
+  --shadow-glow: 0 0 0 1px rgba(255, 255, 255, 0.18);
 }
 
 * {

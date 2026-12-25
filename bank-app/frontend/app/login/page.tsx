@@ -100,11 +100,11 @@ export default function Login() {
   return (
     <div className={styles.container}>
       <div className={styles.dotBackdrop}>
-        <DotGrid baseColor="#1e293b" activeColor="#6366f1" proximity={120} opacity={0.65} />
+        <DotGrid baseColor="#262626" activeColor="#ffffff" proximity={110} opacity={0.65} />
       </div>
 
       <div className={styles.authWrapper}>
-        <ElectricBorder color="#6366f1" glowColor="#38bdf8" borderRadius={24} speed={0.85}>
+        <ElectricBorder color="#ffffff" glowColor="#a3a3a3" borderRadius={24} speed={0.85}>
           <Card className={styles.authCard}>
             <div className={styles.logo}>
               <div className={styles.logoIconWrapper}>

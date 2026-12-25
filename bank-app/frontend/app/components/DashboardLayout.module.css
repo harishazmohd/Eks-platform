@@ -1,7 +1,7 @@
 .layout {
   display: flex;
   min-height: 100vh;
-  background-color: #06080d;
+  background-color: #000000;
   position: relative;
 }
 
@@ -14,7 +14,7 @@
 
 .main {
   flex: 1;
-  margin-left: 270px;
+  margin-left: 248px;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -23,13 +23,13 @@
 }
 
 .topbar {
-  height: 70px;
-  border-bottom: 1px solid var(--border-color);
+  height: 64px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   padding: 0 2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: rgba(6, 8, 13, 0.75);
+  background-color: rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   position: sticky;
@@ -77,20 +77,20 @@
 }
 
 .privacySwitchWrap {
-  background-color: #0c1017;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 0.38rem 0.75rem;
-  border-radius: 10px;
+  background-color: #0a0a0a;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.35rem 0.7rem;
+  border-radius: 9px;
   display: flex;
   align-items: center;
 }
 
 .depositBtn {
-  background-color: #6366f1;
-  color: #ffffff;
-  border: 1px solid #818cf8;
-  padding: 0.5rem 1rem;
-  border-radius: 10px;
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid #ffffff;
+  padding: 0.45rem 0.95rem;
+  border-radius: 9px;
   font-size: 0.825rem;
   font-weight: 600;
   display: flex;
@@ -100,7 +100,7 @@
 }
 
 .depositBtn:hover {
-  background-color: #4f46e5;
+  background-color: #e5e5e5;
   transform: translateY(-1px);
 }
 

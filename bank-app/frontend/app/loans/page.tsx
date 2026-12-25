@@ -196,10 +196,10 @@ export default function Loans() {
                 value={String(tenure)}
                 equalSlots
                 size="sm"
-                trackColor="#131924"
-                thumbColor="#6366f1"
-                textColor="#94a3b8"
-                activeTextColor="#ffffff"
+                trackColor="#141414"
+                thumbColor="#ffffff"
+                textColor="#a3a3a3"
+                activeTextColor="#000000"
                 items={[6, 12, 24, 36].map((months) => ({
                   value: String(months),
                   label: `${months} Mo`,
@@ -240,7 +240,7 @@ export default function Loans() {
             {message && (
               <div className={styles.success}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
-                  <StatusMark status="done" doneColor="#10b981" size={16} />
+                  <StatusMark status="done" doneColor="#ffffff" size={16} />
                   <span>{message}</span>
                 </div>
               </div>
@@ -323,7 +323,7 @@ export default function Loans() {
               onChange={(e) => setRepayAccountId(e.target.value)}
               style={{
                 padding: '0.75rem',
-                backgroundColor: '#0c1017',
+                backgroundColor: '#0a0a0a',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
                 borderRadius: '10px',
                 color: '#fff',
@@ -355,7 +355,7 @@ export default function Loans() {
                 style={{
                   width: '100%',
                   padding: '0.75rem 1rem 0.75rem 2rem',
-                  backgroundColor: '#0c1017',
+                  backgroundColor: '#0a0a0a',
                   border: '1px solid rgba(255, 255, 255, 0.1)',
                   borderRadius: '10px',
                   color: '#fff',
@@ -387,8 +387,8 @@ export default function Loans() {
             <div style={{
               padding: '0.75rem',
               borderRadius: '8px',
-              backgroundColor: 'rgba(16, 185, 129, 0.1)',
-              color: '#10b981',
+              backgroundColor: 'rgba(255, 255, 255, 0.08)',
+              color: '#ffffff',
               fontSize: '0.85rem'
             }}>
               {repaySuccess}

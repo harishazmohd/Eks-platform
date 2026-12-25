@@ -25,11 +25,11 @@ export default function Home() {
     <div className={styles.container}>
       <CursorGrid
         cellSize={44}
-        color="#6366f1"
-        gridColor="#1e293b"
+        color="#ffffff"
+        gridColor="#262626"
         gridStyle="crosses"
-        fillOpacity={0.14}
-        gridOpacity={0.55}
+        fillOpacity={0.08}
+        gridOpacity={0.5}
         radius={220}
         clickPulse
         className={styles.gridBackground}
@@ -60,7 +60,7 @@ export default function Home() {
           {/* Hero Section */}
           <section className={styles.hero}>
             <div className={styles.badgePill}>
-              <StatusMark status="running" color="#818cf8" size={14} />
+              <StatusMark status="running" color="#ffffff" size={13} />
               <span>Next-Generation Banking Protocol</span>
             </div>
 
@@ -105,11 +105,11 @@ export default function Home() {
           {/* Card Showcase */}
           <section className={styles.showcaseSection}>
             <div className={styles.showcaseWrapper}>
-              <ElectricBorder color="#6366f1" glowColor="#38bdf8" borderRadius={24} speed={1.2}>
+              <ElectricBorder color="#ffffff" glowColor="#a3a3a3" borderRadius={24} speed={1.1}>
                 <div className={styles.cardShowcase}>
                   <div className={styles.cardTop}>
                     <div className={styles.cardLogo}>
-                      <Wallet size={18} color="#818cf8" />
+                      <Wallet size={18} color="#ffffff" />
                       <span>Nova Platinum</span>
                     </div>
                     <span className={styles.cardTier}>Contactless</span>
@@ -146,8 +146,8 @@ export default function Home() {
                   sentence="Instant|Zero-Fee|Cryptographic|Settlements"
                   separator="|"
                   focusStyle="brackets"
-                  borderColor="#6366f1"
-                  highlightColor="rgba(99, 102, 241, 0.16)"
+                  borderColor="#ffffff"
+                  highlightColor="rgba(255, 255, 255, 0.1)"
                   animationDuration={0.4}
                   pauseBetweenAnimations={1.6}
                 />
@@ -202,7 +202,7 @@ export default function Home() {
               </div>
 
               <div className={styles.featureCard}>
-                <div className={styles.featureIconWrapper} style={{ color: '#10b981', borderColor: 'rgba(16, 185, 129, 0.3)' }}>
+                <div className={styles.featureIconWrapper}>
                   <TrendingUp size={22} />
                 </div>
                 <h3 className={styles.featureTitle}>High-Yield Vaults</h3>
@@ -212,7 +212,7 @@ export default function Home() {
               </div>
 
               <div className={styles.featureCard}>
-                <div className={styles.featureIconWrapper} style={{ color: '#38bdf8', borderColor: 'rgba(56, 189, 248, 0.3)' }}>
+                <div className={styles.featureIconWrapper}>
                   <CreditCard size={22} />
                 </div>
                 <h3 className={styles.featureTitle}>Virtual & Titanium Cards</h3>
@@ -222,7 +222,7 @@ export default function Home() {
               </div>
 
               <div id="security" className={styles.featureCard}>
-                <div className={styles.featureIconWrapper} style={{ color: '#f59e0b', borderColor: 'rgba(245, 158, 11, 0.3)' }}>
+                <div className={styles.featureIconWrapper}>
                   <ShieldCheck size={22} />
                 </div>
                 <h3 className={styles.featureTitle}>Bank-Grade Encryption</h3>

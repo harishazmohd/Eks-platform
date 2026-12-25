@@ -49,11 +49,11 @@ export default function Register() {
   return (
     <div className={styles.container}>
       <div className={styles.dotBackdrop}>
-        <DotGrid baseColor="#1e293b" activeColor="#6366f1" proximity={120} opacity={0.65} />
+        <DotGrid baseColor="#262626" activeColor="#ffffff" proximity={110} opacity={0.65} />
       </div>
 
       <div className={styles.authWrapper}>
-        <ElectricBorder color="#6366f1" glowColor="#10b981" borderRadius={24} speed={0.85}>
+        <ElectricBorder color="#ffffff" glowColor="#a3a3a3" borderRadius={24} speed={0.85}>
           <Card className={styles.authCard}>
             <div className={styles.logo}>
               <div className={styles.logoIconWrapper}>
@@ -76,8 +76,8 @@ export default function Register() {
             </p>
 
         <div style={{
-          backgroundColor: 'rgba(16, 185, 129, 0.08)',
-          border: '1px solid rgba(16, 185, 129, 0.25)',
+          backgroundColor: '#121212',
+          border: '1px solid rgba(255, 255, 255, 0.2)',
           borderRadius: '10px',
           padding: '0.65rem 0.85rem',
           marginBottom: '1.25rem',
@@ -85,7 +85,7 @@ export default function Register() {
           alignItems: 'center',
           gap: '0.6rem',
           fontSize: '0.785rem',
-          color: '#34d399'
+          color: '#e5e5e5'
         }}>
           <Gift size={16} style={{ flexShrink: 0 }} />
           <span>Includes <strong>$2,000.00</strong> welcome testing liquidity upon registration.</span>

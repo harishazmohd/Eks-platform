@@ -147,10 +147,10 @@ export default function HistoryPage() {
             <RubberSegment
               value={typeFilter}
               size="sm"
-              trackColor="#131924"
-              thumbColor="#6366f1"
-              textColor="#94a3b8"
-              activeTextColor="#ffffff"
+              trackColor="#141414"
+              thumbColor="#ffffff"
+              textColor="#a3a3a3"
+              activeTextColor="#000000"
               items={[
                 { value: 'ALL', label: 'All Flows' },
                 { value: 'INCOMING', label: 'Inflow' },
