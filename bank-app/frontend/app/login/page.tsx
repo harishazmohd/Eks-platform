@@ -8,6 +8,10 @@ import { Button } from '../components/Button';
 import styles from '../auth.module.css';
 import Link from 'next/link';
 import { Wallet, Mail, Lock, Eye, EyeOff, Sparkles } from 'lucide-react';
+import DotGrid from '../components/reactbits/DotGrid/DotGrid';
+import ElectricBorder from '../components/reactbits/ElectricBorder/ElectricBorder';
+import BlurText from '../components/reactbits/BlurText/BlurText';
+import Magnet from '../components/reactbits/Magnet/Magnet';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -95,16 +99,31 @@ export default function Login() {
 
   return (
     <div className={styles.container}>
-      <Card className={styles.authCard}>
-        <div className={styles.logo}>
-          <div className={styles.logoIconWrapper}>
-            <Wallet size={22} />
-          </div>
-          <span>NovaBank</span>
-        </div>
+      <div className={styles.dotBackdrop}>
+        <DotGrid baseColor="#1e293b" activeColor="#6366f1" proximity={120} opacity={0.65} />
+      </div>
 
-        <h1 className={styles.title}>Welcome Back</h1>
-        <p className={styles.subtitle}>Sign in to your private financial command center.</p>
+      <div className={styles.authWrapper}>
+        <ElectricBorder color="#6366f1" glowColor="#38bdf8" borderRadius={24} speed={0.85}>
+          <Card className={styles.authCard}>
+            <div className={styles.logo}>
+              <div className={styles.logoIconWrapper}>
+                <Wallet size={22} />
+              </div>
+              <span>NovaBank</span>
+            </div>
+
+            <h1 className={styles.title}>
+              <BlurText
+                text="Welcome Back"
+                animateBy="words"
+                trigger="load"
+                effect="focus"
+                delay={60}
+                className="justify-center"
+              />
+            </h1>
+            <p className={styles.subtitle}>Sign in to your private financial command center.</p>
 
         <form onSubmit={handleSubmit} className={styles.form}>
           <div className={styles.formGroup}>
@@ -149,9 +168,11 @@ export default function Login() {
 
           {error && <div className={styles.error}>{error}</div>}
 
-          <Button type="submit" loading={loading} fullWidth size="lg">
-            Sign In
-          </Button>
+          <Magnet padding={24} magnetStrength={0.2} maxOffset={8}>
+            <Button type="submit" loading={loading} fullWidth size="lg">
+              Sign In
+            </Button>
+          </Magnet>
         </form>
 
         <div className={styles.demoBanner}>
@@ -171,6 +192,8 @@ export default function Login() {
           <Link href="/register" className={styles.link}>Open one now</Link>
         </p>
       </Card>
+        </ElectricBorder>
+      </div>
     </div>
   );
 }

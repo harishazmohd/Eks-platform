@@ -4,15 +4,16 @@ import React, { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { DashboardLayout } from '../components/DashboardLayout';
 import { Card } from '../components/Card';
+import BlurText from '../components/reactbits/BlurText/BlurText';
+import CountUp from '../components/reactbits/CountUp/CountUp';
+import StatusMark from '../components/reactbits/StatusMark/StatusMark';
 import styles from './page.module.css';
 import {
   TrendingUp,
   TrendingDown,
   Percent,
   PiggyBank,
-  Sparkles,
-  ShieldCheck,
-  CheckCircle2
+  Sparkles
 } from 'lucide-react';
 
 interface AnalyticsData {
@@ -67,7 +68,9 @@ export default function AnalyticsPage() {
   return (
     <DashboardLayout>
       <div className={styles.header}>
-        <h1 className={styles.title}>Financial Intelligence</h1>
+        <h1 className={styles.title}>
+          <BlurText text="Financial Intelligence" animateBy="words" trigger="load" effect="focus" delay={55} />
+        </h1>
         <p className={styles.subtitle}>Real-time capital velocity, monthly cash flow vectors, and automated expense attribution.</p>
       </div>
 
@@ -81,7 +84,7 @@ export default function AnalyticsPage() {
             </div>
           </div>
           <div className={styles.kpiValue} style={{ color: '#818cf8' }}>
-            {data ? `${data.savingsRate}%` : '—'}
+            {data ? <CountUp to={data.savingsRate} decimals={1} suffix="%" duration={1.1} /> : '—'}
           </div>
           <span className={styles.kpiFooter}>High efficiency tier</span>
         </div>
@@ -94,7 +97,7 @@ export default function AnalyticsPage() {
             </div>
           </div>
           <div className={styles.kpiValue} style={{ color: '#34d399' }}>
-            {privacyMode ? '••••••' : `$${(data?.totalInflow || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}`}
+            {privacyMode ? '••••••' : <CountUp to={data?.totalInflow || 0} prefix="$" decimals={2} separator="," duration={1.1} />}
           </div>
           <span className={styles.kpiFooter}>Deposits & Transfers In</span>
         </div>
@@ -107,7 +110,7 @@ export default function AnalyticsPage() {
             </div>
           </div>
           <div className={styles.kpiValue} style={{ color: '#f43f5e' }}>
-            {privacyMode ? '••••••' : `$${(data?.totalOutflow || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}`}
+            {privacyMode ? '••••••' : <CountUp to={data?.totalOutflow || 0} prefix="$" decimals={2} separator="," duration={1.1} />}
           </div>
           <span className={styles.kpiFooter}>Debits & Transfers Out</span>
         </div>
@@ -120,7 +123,7 @@ export default function AnalyticsPage() {
             </div>
           </div>
           <div className={styles.kpiValue} style={{ color: '#38bdf8' }}>
-            {privacyMode ? '••••••' : `$${(data?.netSavings || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}`}
+            {privacyMode ? '••••••' : <CountUp to={data?.netSavings || 0} prefix="$" decimals={2} separator="," duration={1.1} />}
           </div>
           <span className={styles.kpiFooter}>Positive capital growth</span>
         </div>
@@ -230,7 +233,7 @@ export default function AnalyticsPage() {
             fontSize: '0.8rem',
             color: '#34d399'
           }}>
-            <ShieldCheck size={16} />
+            <StatusMark status="done" doneColor="#10b981" size={14} />
             <span>Top 2% Saver</span>
           </div>
           <div style={{
@@ -243,7 +246,7 @@ export default function AnalyticsPage() {
             fontSize: '0.8rem',
             color: '#38bdf8'
           }}>
-            <CheckCircle2 size={16} />
+            <StatusMark status="done" doneColor="#38bdf8" size={14} />
             <span>Zero Debt Default Risk</span>
           </div>
         </div>

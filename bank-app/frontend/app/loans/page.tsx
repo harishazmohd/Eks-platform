@@ -6,8 +6,10 @@ import { DashboardLayout } from '../components/DashboardLayout';
 import { Card } from '../components/Card';
 import { Modal } from '../components/Modal';
 import { Button } from '../components/Button';
+import RubberSegment from '../components/reactbits/RubberSegment/RubberSegment';
+import StatusMark from '../components/reactbits/StatusMark/StatusMark';
 import styles from './page.module.css';
-import { HandCoins, Zap, CheckCircle2, DollarSign } from 'lucide-react';
+import { HandCoins, Zap, DollarSign } from 'lucide-react';
 
 interface Loan {
   id: string;
@@ -190,18 +192,20 @@ export default function Loans() {
 
             <div className={styles.formGroup}>
               <label>Loan Duration (Tenure)</label>
-              <div className={styles.tenurePills}>
-                {[6, 12, 24, 36].map((months) => (
-                  <button
-                    key={months}
-                    type="button"
-                    className={`${styles.tenureBtn} ${tenure === months ? styles.tenureBtnActive : ''}`}
-                    onClick={() => setTenure(months)}
-                  >
-                    {months} Months
-                  </button>
-                ))}
-              </div>
+              <RubberSegment
+                value={String(tenure)}
+                equalSlots
+                size="sm"
+                trackColor="#131924"
+                thumbColor="#6366f1"
+                textColor="#94a3b8"
+                activeTextColor="#ffffff"
+                items={[6, 12, 24, 36].map((months) => ({
+                  value: String(months),
+                  label: `${months} Mo`,
+                }))}
+                onChange={(val) => setTenure(Number(val))}
+              />
             </div>
 
             {/* Live Calculation Display Box */}
@@ -236,7 +240,7 @@ export default function Loans() {
             {message && (
               <div className={styles.success}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
-                  <CheckCircle2 size={16} />
+                  <StatusMark status="done" doneColor="#10b981" size={16} />
                   <span>{message}</span>
                 </div>
               </div>

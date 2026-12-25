@@ -7,6 +7,10 @@ import { Button } from '../components/Button';
 import styles from '../auth.module.css';
 import Link from 'next/link';
 import { Wallet, User, Mail, Lock, Eye, EyeOff, Gift } from 'lucide-react';
+import DotGrid from '../components/reactbits/DotGrid/DotGrid';
+import ElectricBorder from '../components/reactbits/ElectricBorder/ElectricBorder';
+import BlurText from '../components/reactbits/BlurText/BlurText';
+import Magnet from '../components/reactbits/Magnet/Magnet';
 
 export default function Register() {
   const [name, setName] = useState('');
@@ -44,18 +48,32 @@ export default function Register() {
 
   return (
     <div className={styles.container}>
-      <Card className={styles.authCard}>
-        <div className={styles.logo}>
-          <div className={styles.logoIconWrapper}>
-            <Wallet size={22} />
-          </div>
-          <span>NovaBank</span>
-        </div>
+      <div className={styles.dotBackdrop}>
+        <DotGrid baseColor="#1e293b" activeColor="#6366f1" proximity={120} opacity={0.65} />
+      </div>
 
-        <h1 className={styles.title}>Open Your Account</h1>
-        <p className={styles.subtitle}>
-          Instant activation with preloaded Checking and Savings accounts.
-        </p>
+      <div className={styles.authWrapper}>
+        <ElectricBorder color="#6366f1" glowColor="#10b981" borderRadius={24} speed={0.85}>
+          <Card className={styles.authCard}>
+            <div className={styles.logo}>
+              <div className={styles.logoIconWrapper}>
+                <Wallet size={22} />
+              </div>
+              <span>NovaBank</span>
+            </div>
+
+            <h1 className={styles.title}>
+              <BlurText
+                text="Open Your Account"
+                animateBy="words"
+                trigger="load"
+                effect="focus"
+                delay={60}
+              />
+            </h1>
+            <p className={styles.subtitle}>
+              Instant activation with preloaded Checking and Savings accounts.
+            </p>
 
         <div style={{
           backgroundColor: 'rgba(16, 185, 129, 0.08)',
@@ -133,9 +151,11 @@ export default function Register() {
 
           {error && <div className={styles.error}>{error}</div>}
 
-          <Button type="submit" loading={loading} fullWidth size="lg">
-            Create Free Account
-          </Button>
+          <Magnet padding={24} magnetStrength={0.2} maxOffset={8}>
+            <Button type="submit" loading={loading} fullWidth size="lg">
+              Create Free Account
+            </Button>
+          </Magnet>
         </form>
 
         <p className={styles.footerText}>
@@ -143,6 +163,8 @@ export default function Register() {
           <Link href="/login" className={styles.link}>Sign In</Link>
         </p>
       </Card>
+        </ElectricBorder>
+      </div>
     </div>
   );
 }

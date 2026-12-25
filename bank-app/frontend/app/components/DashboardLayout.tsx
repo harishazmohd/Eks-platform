@@ -6,7 +6,10 @@ import { useAuth } from '../context/AuthContext';
 import { Sidebar } from './Sidebar';
 import { Modal } from './Modal';
 import { Button } from './Button';
-import { Menu, Eye, EyeOff, PlusCircle } from 'lucide-react';
+import { Menu, PlusCircle } from 'lucide-react';
+import DotGrid from './reactbits/DotGrid/DotGrid';
+import SquishSwitch from './reactbits/SquishSwitch/SquishSwitch';
+import Magnet from './reactbits/Magnet/Magnet';
 import styles from './DashboardLayout.module.css';
 
 interface AccountOption {
@@ -104,6 +107,9 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className={styles.layout}>
+      <div className={styles.dotBackground}>
+        <DotGrid baseColor="#161f30" activeColor="#6366f1" proximity={100} opacity={0.4} />
+      </div>
       {mobileMenuOpen && (
         <div
           className={styles.mobileOverlay}
@@ -134,22 +140,28 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className={styles.topbarRight}>
-            <button
-              onClick={togglePrivacyMode}
-              className={styles.privacyBtn}
-              title={privacyMode ? 'Show sensitive balances' : 'Hide sensitive balances'}
-            >
-              {privacyMode ? <EyeOff size={16} /> : <Eye size={16} />}
-              <span>{privacyMode ? 'Hidden' : 'Privacy'}</span>
-            </button>
+            <div className={styles.privacySwitchWrap} title={privacyMode ? 'Show sensitive balances' : 'Hide sensitive balances'}>
+              <SquishSwitch
+                checked={privacyMode}
+                onChange={togglePrivacyMode}
+                label={privacyMode ? 'Privacy On' : 'Privacy'}
+                trackColor="#131924"
+                trackOnColor="#6366f1"
+                width={42}
+                height={24}
+                ariaLabel="Toggle privacy mode"
+              />
+            </div>
 
-            <button
-              onClick={() => setDepositModalOpen(true)}
-              className={styles.depositBtn}
-            >
-              <PlusCircle size={16} />
+            <Magnet padding={24} magnetStrength={0.2} maxOffset={8}>
+              <button
+                onClick={() => setDepositModalOpen(true)}
+                className={styles.depositBtn}
+              >
+                <PlusCircle size={16} />
               <span>+ Deposit</span>
             </button>
+            </Magnet>
           </div>
         </header>
 

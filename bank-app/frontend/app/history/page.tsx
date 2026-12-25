@@ -4,6 +4,9 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { DashboardLayout } from '../components/DashboardLayout';
 import { Card } from '../components/Card';
+import BlurText from '../components/reactbits/BlurText/BlurText';
+import RubberSegment from '../components/reactbits/RubberSegment/RubberSegment';
+import Magnet from '../components/reactbits/Magnet/Magnet';
 import styles from './page.module.css';
 import {
   ArrowUpRight,
@@ -112,14 +115,18 @@ export default function HistoryPage() {
     <DashboardLayout>
       <div className={styles.header}>
         <div>
-          <h1 className={styles.title}>Transaction Ledger</h1>
+          <h1 className={styles.title}>
+            <BlurText text="Transaction Ledger" animateBy="words" trigger="load" effect="focus" delay={55} />
+          </h1>
           <p className={styles.subtitle}>Audit and query every incoming and outgoing capital movement with millisecond precision.</p>
         </div>
 
-        <button onClick={exportCSV} className={styles.exportBtn} title="Download CSV ledger">
-          <Download size={16} />
-          <span>Export CSV Statement</span>
-        </button>
+        <Magnet padding={24} magnetStrength={0.2} maxOffset={8}>
+          <button onClick={exportCSV} className={styles.exportBtn} title="Download CSV ledger">
+            <Download size={16} />
+            <span>Export CSV Statement</span>
+          </button>
+        </Magnet>
       </div>
 
       <Card className={styles.historyCard}>
@@ -137,29 +144,20 @@ export default function HistoryPage() {
           </div>
 
           <div className={styles.filtersGroup}>
-            <div className={styles.typePills}>
-              <button
-                type="button"
-                className={`${styles.pillBtn} ${typeFilter === 'ALL' ? styles.pillActive : ''}`}
-                onClick={() => setTypeFilter('ALL')}
-              >
-                All Flows
-              </button>
-              <button
-                type="button"
-                className={`${styles.pillBtn} ${typeFilter === 'INCOMING' ? styles.pillActive : ''}`}
-                onClick={() => setTypeFilter('INCOMING')}
-              >
-                Inflow
-              </button>
-              <button
-                type="button"
-                className={`${styles.pillBtn} ${typeFilter === 'OUTGOING' ? styles.pillActive : ''}`}
-                onClick={() => setTypeFilter('OUTGOING')}
-              >
-                Outflow
-              </button>
-            </div>
+            <RubberSegment
+              value={typeFilter}
+              size="sm"
+              trackColor="#131924"
+              thumbColor="#6366f1"
+              textColor="#94a3b8"
+              activeTextColor="#ffffff"
+              items={[
+                { value: 'ALL', label: 'All Flows' },
+                { value: 'INCOMING', label: 'Inflow' },
+                { value: 'OUTGOING', label: 'Outflow' },
+              ]}
+              onChange={(val) => setTypeFilter(val as 'ALL' | 'INCOMING' | 'OUTGOING')}
+            />
 
             <select
               value={categoryFilter}

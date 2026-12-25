@@ -1,7 +1,15 @@
 .layout {
   display: flex;
   min-height: 100vh;
-  background-color: var(--bg-primary);
+  background-color: #06080d;
+  position: relative;
+}
+
+.dotBackground {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .main {
@@ -11,6 +19,7 @@
   flex-direction: column;
   min-height: 100vh;
   position: relative;
+  z-index: 1;
 }
 
 .topbar {
@@ -67,30 +76,19 @@
   gap: 0.75rem;
 }
 
-.privacyBtn {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  color: var(--text-secondary);
-  padding: 0.5rem 0.85rem;
+.privacySwitchWrap {
+  background-color: #0c1017;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.38rem 0.75rem;
   border-radius: 10px;
-  font-size: 0.8rem;
-  font-weight: 500;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  transition: all 0.2s;
-}
-
-.privacyBtn:hover {
-  background-color: var(--bg-tertiary);
-  color: var(--text-primary);
-  border-color: rgba(255, 255, 255, 0.16);
 }
 
 .depositBtn {
-  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
-  color: white;
-  border: none;
+  background-color: #6366f1;
+  color: #ffffff;
+  border: 1px solid #818cf8;
   padding: 0.5rem 1rem;
   border-radius: 10px;
   font-size: 0.825rem;
@@ -98,12 +96,11 @@
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
-  transition: all 0.2s;
+  transition: background-color 0.2s, transform 0.2s;
 }
 
 .depositBtn:hover {
-  background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+  background-color: #4f46e5;
   transform: translateY(-1px);
 }
 

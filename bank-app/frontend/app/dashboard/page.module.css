@@ -27,8 +27,8 @@
 
 /* Net Worth Overview Card */
 .overviewCard {
-  background: linear-gradient(135deg, rgba(20, 27, 40, 0.8) 0%, rgba(10, 14, 22, 0.9) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: #0c1017;
+  border: 1px solid rgba(99, 102, 241, 0.28);
   border-radius: 20px;
   padding: 2rem;
   margin-bottom: 2rem;

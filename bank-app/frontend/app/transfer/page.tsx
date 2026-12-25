@@ -5,6 +5,8 @@ import { useAuth } from '../context/AuthContext';
 import { DashboardLayout } from '../components/DashboardLayout';
 import { Card } from '../components/Card';
 import { Button } from '../components/Button';
+import BlurText from '../components/reactbits/BlurText/BlurText';
+import RubberSegment from '../components/reactbits/RubberSegment/RubberSegment';
 import styles from './page.module.css';
 import { Send, Receipt, Trash2, CheckCircle2, Building, Users, Calculator, X } from 'lucide-react';
 
@@ -254,43 +256,45 @@ export default function Transfer() {
   return (
     <DashboardLayout>
       <div className={styles.header}>
-        <h1 className={styles.title}>Transfer & Payments</h1>
+        <h1 className={styles.title}>
+          <BlurText text="Transfer & Payments" animateBy="words" trigger="load" effect="focus" delay={55} />
+        </h1>
         <p className={styles.subtitle}>Execute instant peer-to-peer settlements and automated utility bill payments.</p>
       </div>
 
       <div className={styles.grid}>
         {/* Main Transfer Card */}
         <Card className={styles.transferCard}>
-          <div className={styles.tabs}>
-            <button
-              type="button"
-              className={`${styles.tabBtn} ${activeTab === 'TRANSFER' ? styles.tabActive : ''}`}
-              onClick={() => {
-                setActiveTab('TRANSFER');
-                setCategory('TRANSFER');
-                setToAccountNumber('');
-                setError('');
-                setMessage('');
+          <div style={{ marginBottom: '1.5rem' }}>
+            <RubberSegment
+              value={activeTab}
+              equalSlots
+              size="md"
+              trackColor="#131924"
+              thumbColor="#6366f1"
+              textColor="#94a3b8"
+              activeTextColor="#ffffff"
+              items={[
+                { value: 'TRANSFER', label: 'P2P Transfer', icon: <Send size={15} /> },
+                { value: 'BILL_PAY', label: 'Bill Pay & Utilities', icon: <Receipt size={15} /> },
+              ]}
+              onChange={(val) => {
+                if (val === 'TRANSFER') {
+                  setActiveTab('TRANSFER');
+                  setCategory('TRANSFER');
+                  setToAccountNumber('');
+                  setError('');
+                  setMessage('');
+                } else {
+                  setActiveTab('BILL_PAY');
+                  setCategory('UTILITIES');
+                  setToAccountNumber('');
+                  setShowAutocomplete(false);
+                  setError('');
+                  setMessage('');
+                }
               }}
-            >
-              <Send size={16} />
-              <span>P2P Transfer</span>
-            </button>
-            <button
-              type="button"
-              className={`${styles.tabBtn} ${activeTab === 'BILL_PAY' ? styles.tabActive : ''}`}
-              onClick={() => {
-                setActiveTab('BILL_PAY');
-                setCategory('UTILITIES');
-                setToAccountNumber('');
-                setShowAutocomplete(false);
-                setError('');
-                setMessage('');
-              }}
-            >
-              <Receipt size={16} />
-              <span>Bill Pay & Utilities</span>
-            </button>
+            />
           </div>
 
           <form onSubmit={handleTransfer} className={styles.form}>

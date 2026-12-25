@@ -1,11 +1,18 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { DashboardLayout } from '../components/DashboardLayout';
 import { Card as UICard } from '../components/Card';
 import { Modal } from '../components/Modal';
 import { Button } from '../components/Button';
+import ElectricBorder from '../components/reactbits/ElectricBorder/ElectricBorder';
+import KeyReveal from '../components/reactbits/KeyReveal/KeyReveal';
+import SquishSwitch from '../components/reactbits/SquishSwitch/SquishSwitch';
+import WakeSlider from '../components/reactbits/WakeSlider/WakeSlider';
+import HoldButton from '../components/reactbits/HoldButton/HoldButton';
+import SloshGauge from '../components/reactbits/SloshGauge/SloshGauge';
+import StatusMark from '../components/reactbits/StatusMark/StatusMark';
 import styles from './page.module.css';
 import {
   CreditCard,
@@ -59,6 +66,7 @@ interface AccountItem {
 
 export default function CardsAndVaults() {
   const { token, user, privacyMode, triggerRefresh, refreshTrigger } = useAuth();
+  const limitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // State
   const [cards, setCards] = useState<CardItem[]>([]);
@@ -463,61 +471,90 @@ export default function CardsAndVaults() {
         {/* Left: Card Display */}
         <div className={styles.cardCol}>
           {currentCard && (
-            <div
-              className={`${styles.cardContainer} ${currentCard.brand === 'MASTERCARD' ? styles.cardMastercard : styles.cardVisa} ${
-                currentCard.isFrozen ? styles.cardFrozen : ''
-              }`}
+            <ElectricBorder
+              color={currentCard.isFrozen ? '#f43f5e' : currentCard.brand === 'MASTERCARD' ? '#fb923c' : '#6366f1'}
+              glowColor={currentCard.isFrozen ? '#f43f5e' : '#38bdf8'}
+              borderRadius={22}
+              speed={0.95}
+              active={!currentCard.isFrozen}
             >
-              <div className={styles.cardTop}>
-                <div className={styles.cardBrand}>
-                  <CreditCard size={20} color={currentCard.brand === 'MASTERCARD' ? '#fb923c' : '#818cf8'} />
-                  <span>{currentCard.label}</span>
-                </div>
-                <span
-                  className={`${styles.cardStatusPill} ${
-                    currentCard.isFrozen ? styles.statusFrozen : styles.statusActive
-                  }`}
-                >
-                  {currentCard.isFrozen ? 'Frozen' : 'Active'}
-                </span>
-              </div>
-
-              <div className={styles.cardMiddle}>
-                <div className={styles.cardChip} />
-                <div className={styles.cardNumberRow}>
-                  <span className={styles.cardNumber}>
-                    {formatCardNum(currentCard.cardNumber, showCardDetails)}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setShowCardDetails(!showCardDetails)}
-                    style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer' }}
-                    title={showCardDetails ? 'Hide card numbers' : 'Reveal card numbers'}
+              <div
+                className={`${styles.cardContainer} ${currentCard.brand === 'MASTERCARD' ? styles.cardMastercard : styles.cardVisa} ${
+                  currentCard.isFrozen ? styles.cardFrozen : ''
+                }`}
+              >
+                <div className={styles.cardTop}>
+                  <div className={styles.cardBrand}>
+                    <CreditCard size={20} color={currentCard.brand === 'MASTERCARD' ? '#fb923c' : '#818cf8'} />
+                    <span>{currentCard.label}</span>
+                  </div>
+                  <span
+                    className={`${styles.cardStatusPill} ${
+                      currentCard.isFrozen ? styles.statusFrozen : styles.statusActive
+                    }`}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
                   >
-                    {showCardDetails ? <EyeOff size={16} /> : <Eye size={16} />}
-                  </button>
+                    <StatusMark status={currentCard.isFrozen ? 'failed' : 'done'} size={11} doneColor="#10b981" errorColor="#f43f5e" />
+                    {currentCard.isFrozen ? 'Frozen' : 'Active'}
+                  </span>
                 </div>
-              </div>
 
-              <div className={styles.cardBottom}>
-                <div>
-                  <div className={styles.cardHolderLabel}>Cardholder</div>
-                  <div className={styles.cardHolderName}>
-                    {currentCard.cardHolder || user?.name?.toUpperCase() || 'MEMBER'}
+                <div className={styles.cardMiddle}>
+                  <div className={styles.cardChip} />
+                  <div className={styles.cardNumberRow}>
+                    <span className={styles.cardNumber}>
+                      {formatCardNum(currentCard.cardNumber, showCardDetails)}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setShowCardDetails(!showCardDetails)}
+                      style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer' }}
+                      title={showCardDetails ? 'Hide card numbers' : 'Reveal card numbers'}
+                    >
+                      {showCardDetails ? <EyeOff size={16} /> : <Eye size={16} />}
+                    </button>
                   </div>
                 </div>
-                <div style={{ textAlign: 'right' }}>
-                  <div className={styles.cardHolderLabel}>CVV / Exp</div>
-                  <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.85rem', color: '#f8fafc' }}>
-                    {showCardDetails && currentCard.cvv ? `${currentCard.cvv} • ${currentCard.expiryDate}` : `••• • ${currentCard.expiryDate}`}
+
+                <div className={styles.cardBottom}>
+                  <div>
+                    <div className={styles.cardHolderLabel}>Cardholder</div>
+                    <div className={styles.cardHolderName}>
+                      {currentCard.cardHolder || user?.name?.toUpperCase() || 'MEMBER'}
+                    </div>
+                  </div>
+                  <div style={{ textAlign: 'right' }}>
+                    <div className={styles.cardHolderLabel}>CVV / Exp</div>
+                    <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '0.85rem', color: '#f8fafc' }}>
+                      {showCardDetails && currentCard.cvv ? `${currentCard.cvv} • ${currentCard.expiryDate}` : `••• • ${currentCard.expiryDate}`}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
+            </ElectricBorder>
           )}
 
           {currentCard && (
-            <div style={{ display: 'flex', gap: '0.75rem' }}>
+            <KeyReveal
+              value={currentCard.cardNumber}
+              label="SECURE CARD PAN"
+              mode="toggle"
+              prefix={4}
+              suffix={4}
+              copyable
+              onCopy={() => {
+                setCopiedNumber(true);
+                setTimeout(() => setCopiedNumber(false), 2000);
+              }}
+              width={420}
+              background="#0c1017"
+              color="#f8fafc"
+              accent="#6366f1"
+            />
+          )}
+
+          {currentCard && (
+            <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
               <Button
                 variant="secondary"
                 fullWidth
@@ -537,21 +574,19 @@ export default function CardsAndVaults() {
                 <span>{currentCard.isFrozen ? 'Unfreeze Card' : 'Freeze Card'}</span>
               </Button>
               {cards.length > 1 && (
-                <button
-                  type="button"
-                  onClick={handleDeleteCard}
-                  title="Terminate Card"
-                  style={{
-                    backgroundColor: 'rgba(244, 63, 94, 0.1)',
-                    border: '1px solid rgba(244, 63, 94, 0.3)',
-                    color: '#f43f5e',
-                    borderRadius: '10px',
-                    padding: '0.65rem',
-                    cursor: 'pointer'
-                  }}
+                <HoldButton
+                  onHold={handleDeleteCard}
+                  size="sm"
+                  holdTime={1.2}
+                  backgroundColor="rgba(244, 63, 94, 0.12)"
+                  fillColor="#f43f5e"
+                  textColor="#f43f5e"
+                  fillTextColor="#ffffff"
+                  icon={<Trash2 size={14} />}
+                  doneLabel="Terminated"
                 >
-                  <Trash2 size={16} />
-                </button>
+                  Kill
+                </HoldButton>
               )}
             </div>
           )}
@@ -574,16 +609,13 @@ export default function CardsAndVaults() {
                     <span className={styles.controlDesc}>Instantly block all card authorisations</span>
                   </div>
                 </div>
-                <button
-                  type="button"
-                  className={`${styles.toggleSwitch} ${currentCard.isFrozen ? styles.toggleSwitchActive : ''}`}
-                  onClick={handleToggleFreeze}
-                  aria-label="Toggle card freeze"
-                >
-                  <span
-                    className={`${styles.toggleKnob} ${currentCard.isFrozen ? styles.toggleKnobActive : ''}`}
-                  />
-                </button>
+                <SquishSwitch
+                  checked={currentCard.isFrozen}
+                  onChange={handleToggleFreeze}
+                  trackColor="#131924"
+                  trackOnColor="#f43f5e"
+                  ariaLabel="Toggle card freeze"
+                />
               </div>
 
               {/* Online Transactions */}
@@ -597,41 +629,33 @@ export default function CardsAndVaults() {
                     <span className={styles.controlDesc}>Authorize web and app subscriptions</span>
                   </div>
                 </div>
-                <button
-                  type="button"
-                  className={`${styles.toggleSwitch} ${currentCard.allowOnline ? styles.toggleSwitchActive : ''}`}
-                  onClick={() => handleUpdateCardSettings({ allowOnline: !currentCard.allowOnline })}
-                  aria-label="Toggle online transactions"
-                >
-                  <span
-                    className={`${styles.toggleKnob} ${currentCard.allowOnline ? styles.toggleKnobActive : ''}`}
-                  />
-                </button>
+                <SquishSwitch
+                  checked={currentCard.allowOnline}
+                  onChange={(next) => handleUpdateCardSettings({ allowOnline: next })}
+                  trackColor="#131924"
+                  trackOnColor="#6366f1"
+                  ariaLabel="Toggle online transactions"
+                />
               </div>
 
               {/* International Transactions */}
               <div className={styles.controlItem}>
                 <div className={styles.controlLeft}>
                   <div className={styles.controlIconWrapper}>
-                    <Globe size={18} color="#06b6d4" />
+                    <Globe size={18} color="#38bdf8" />
                   </div>
                   <div className={styles.controlMeta}>
                     <span className={styles.controlName}>International Usage</span>
                     <span className={styles.controlDesc}>Allow foreign currency settlements</span>
                   </div>
                 </div>
-                <button
-                  type="button"
-                  className={`${styles.toggleSwitch} ${currentCard.allowInternational ? styles.toggleSwitchActive : ''}`}
-                  onClick={() => handleUpdateCardSettings({ allowInternational: !currentCard.allowInternational })}
-                  aria-label="Toggle international usage"
-                >
-                  <span
-                    className={`${styles.toggleKnob} ${
-                      currentCard.allowInternational ? styles.toggleKnobActive : ''
-                    }`}
-                  />
-                </button>
+                <SquishSwitch
+                  checked={currentCard.allowInternational}
+                  onChange={(next) => handleUpdateCardSettings({ allowInternational: next })}
+                  trackColor="#131924"
+                  trackOnColor="#38bdf8"
+                  ariaLabel="Toggle international usage"
+                />
               </div>
 
               {/* Daily Limit Slider */}
@@ -655,19 +679,24 @@ export default function CardsAndVaults() {
                     ${currentCard.dailyLimit.toLocaleString()}
                   </span>
                 </div>
-                <input
-                  type="range"
-                  min="500"
-                  max="10000"
-                  step="250"
+                <WakeSlider
                   value={currentCard.dailyLimit}
-                  onChange={(e) => {
-                    const val = Number(e.target.value);
+                  min={500}
+                  max={10000}
+                  step={250}
+                  bars={24}
+                  height={38}
+                  fillColor="#6366f1"
+                  trackColor="#1a2232"
+                  showValue={false}
+                  ariaLabel="Daily spending cap slider"
+                  onChange={(val) => {
                     setCards((prev) => prev.map((c) => (c.id === currentCard.id ? { ...c, dailyLimit: val } : c)));
+                    if (limitTimerRef.current) clearTimeout(limitTimerRef.current);
+                    limitTimerRef.current = setTimeout(() => {
+                      handleUpdateCardSettings({ dailyLimit: val });
+                    }, 350);
                   }}
-                  onMouseUp={(e) => handleUpdateCardSettings({ dailyLimit: Number((e.target as HTMLInputElement).value) })}
-                  onTouchEnd={(e) => handleUpdateCardSettings({ dailyLimit: Number((e.target as HTMLInputElement).value) })}
-                  style={{ width: '100%', accentColor: '#6366f1', cursor: 'pointer' }}
                 />
               </div>
             </div>
@@ -716,9 +745,14 @@ export default function CardsAndVaults() {
                 <div key={vault.id} className={styles.vaultCard}>
                   <div className={styles.vaultTop}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                      <div className={styles.vaultIcon}>
-                        <PiggyBank size={18} />
-                      </div>
+                      <SloshGauge
+                        value={percentage}
+                        width={44}
+                        height={44}
+                        showValue={false}
+                        liquidColor={percentage >= 100 ? '#10b981' : '#38bdf8'}
+                        glassColor="rgba(255, 255, 255, 0.14)"
+                      />
                       <span className={styles.vaultName}>{vault.name}</span>
                     </div>
                     <span
@@ -778,14 +812,19 @@ export default function CardsAndVaults() {
                       <ArrowUpRight size={13} color="#38bdf8" />
                       <span>Withdraw</span>
                     </button>
-                    <button
-                      type="button"
-                      className={styles.vaultBtnDanger}
-                      onClick={() => handleDeleteVault(vault)}
-                      title="Close Vault"
+                    <HoldButton
+                      onHold={() => handleDeleteVault(vault)}
+                      size="sm"
+                      holdTime={1.0}
+                      backgroundColor="rgba(244, 63, 94, 0.12)"
+                      fillColor="#f43f5e"
+                      textColor="#f43f5e"
+                      fillTextColor="#ffffff"
+                      icon={<Trash2 size={12} />}
+                      doneLabel="Closed"
                     >
-                      <Trash2 size={13} />
-                    </button>
+                      Close
+                    </HoldButton>
                   </div>
                 </div>
               );

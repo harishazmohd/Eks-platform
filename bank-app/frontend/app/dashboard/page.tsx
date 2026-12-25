@@ -6,6 +6,10 @@ import { DashboardLayout } from '../components/DashboardLayout';
 import { Card } from '../components/Card';
 import { Modal } from '../components/Modal';
 import { Button } from '../components/Button';
+import BlurText from '../components/reactbits/BlurText/BlurText';
+import CountUp from '../components/reactbits/CountUp/CountUp';
+import SloshGauge from '../components/reactbits/SloshGauge/SloshGauge';
+import StatusMark from '../components/reactbits/StatusMark/StatusMark';
 import styles from './page.module.css';
 import {
   ArrowUpRight,
@@ -201,7 +205,13 @@ export default function Dashboard() {
       <div className={styles.header}>
         <div className={styles.welcomeText}>
           <h1 className={styles.title}>
-            Welcome back, {user?.name?.split(' ')[0] || 'Member'}
+            <BlurText
+              text={`Welcome back, ${user?.name?.split(' ')[0] || 'Member'}`}
+              animateBy="words"
+              trigger="load"
+              effect="focus"
+              delay={55}
+            />
           </h1>
           <p className={styles.subtitle}>
             Your capital is performing at peak efficiency. Here is your unified overview.
@@ -219,7 +229,7 @@ export default function Dashboard() {
             ) : null}
           </div>
           <div className={styles.totalAmount}>
-            {privacyMode ? '••••••••' : `$${totalBalance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+            {privacyMode ? '••••••••' : <CountUp to={totalBalance} prefix="$" decimals={2} separator="," duration={1.1} />}
           </div>
         </div>
 
@@ -469,17 +479,27 @@ export default function Dashboard() {
               {vaults.slice(0, 3).map((v) => {
                 const pct = Math.min(100, Math.round((v.currentAmount / v.targetAmount) * 100));
                 return (
-                  <div key={v.id} style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.825rem' }}>
-                      <span style={{ fontWeight: 500, color: '#f8fafc' }}>{v.name}</span>
-                      <span style={{ fontFamily: 'JetBrains Mono, monospace', color: pct >= 100 ? '#10b981' : '#38bdf8', fontWeight: 600 }}>{pct}%</span>
-                    </div>
-                    <div style={{ width: '100%', height: '6px', backgroundColor: 'var(--bg-tertiary)', borderRadius: '9999px', overflow: 'hidden' }}>
-                      <div style={{ height: '100%', width: `${pct}%`, background: 'linear-gradient(90deg, #10b981, #06b6d4)', borderRadius: '9999px' }} />
-                    </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: '#94a3b8' }}>
-                      <span>Saved: {privacyMode ? '••••' : `$${v.currentAmount.toFixed(2)}`}</span>
-                      <span>Target: ${v.targetAmount.toLocaleString()}</span>
+                  <div key={v.id} style={{ display: 'flex', alignItems: 'center', gap: '0.9rem' }}>
+                    <SloshGauge
+                      value={pct}
+                      width={42}
+                      height={42}
+                      showValue={false}
+                      liquidColor={pct >= 100 ? '#10b981' : '#38bdf8'}
+                      glassColor="rgba(255, 255, 255, 0.14)"
+                    />
+                    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.825rem' }}>
+                        <span style={{ fontWeight: 500, color: '#f8fafc' }}>{v.name}</span>
+                        <span style={{ fontFamily: 'JetBrains Mono, monospace', color: pct >= 100 ? '#10b981' : '#38bdf8', fontWeight: 600 }}>{pct}%</span>
+                      </div>
+                      <div style={{ width: '100%', height: '6px', backgroundColor: 'var(--bg-tertiary)', borderRadius: '9999px', overflow: 'hidden' }}>
+                        <div style={{ height: '100%', width: `${pct}%`, backgroundColor: pct >= 100 ? '#10b981' : '#38bdf8', borderRadius: '9999px' }} />
+                      </div>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: '#94a3b8' }}>
+                        <span>Saved: {privacyMode ? '••••' : `$${v.currentAmount.toFixed(2)}`}</span>
+                        <span>Target: ${v.targetAmount.toLocaleString()}</span>
+                      </div>
                     </div>
                   </div>
                 );
@@ -518,12 +538,16 @@ export default function Dashboard() {
                 <span style={{
                   fontSize: '0.7rem',
                   fontWeight: 600,
-                  padding: '0.2rem 0.5rem',
+                  padding: '0.2rem 0.55rem',
                   borderRadius: '6px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.35rem',
                   backgroundColor: c.isFrozen ? 'rgba(244, 63, 94, 0.15)' : 'rgba(16, 185, 129, 0.15)',
                   color: c.isFrozen ? '#f43f5e' : '#10b981',
                   border: c.isFrozen ? '1px solid rgba(244, 63, 94, 0.3)' : '1px solid rgba(16, 185, 129, 0.3)'
                 }}>
+                  <StatusMark status={c.isFrozen ? 'failed' : 'done'} size={11} doneColor="#10b981" errorColor="#f43f5e" />
                   {c.isFrozen ? 'Frozen' : 'Active'}
                 </span>
               </div>
