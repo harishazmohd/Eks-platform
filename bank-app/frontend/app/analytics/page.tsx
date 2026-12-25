@@ -25,7 +25,7 @@ interface AnalyticsData {
 }
 
 export default function AnalyticsPage() {
-  const { token, privacyMode } = useAuth();
+  const { token, privacyMode, refreshTrigger } = useAuth();
   const [data, setData] = useState<AnalyticsData | null>(null);
 
   useEffect(() => {
@@ -41,7 +41,7 @@ export default function AnalyticsPage() {
         })
         .catch(console.error);
     }
-  }, [token]);
+  }, [token, refreshTrigger]);
 
   const categoryColors: Record<string, string> = {
     SALARY: '#10b981',
@@ -59,7 +59,7 @@ export default function AnalyticsPage() {
     { month: 'Aug', in: 4100, out: 2100 },
     { month: 'Sep', in: 3800, out: 1800 },
     { month: 'Oct', in: 4500, out: 2200 },
-    { month: 'Nov', in: data?.totalInflow || 5000, out: data?.totalOutflow || 1800 },
+    { month: 'Nov', in: data?.totalInflow ?? 0, out: data?.totalOutflow ?? 0 },
   ];
 
   const maxVal = Math.max(...monthlyFlow.map(m => Math.max(m.in, m.out)), 5000);
@@ -81,7 +81,7 @@ export default function AnalyticsPage() {
             </div>
           </div>
           <div className={styles.kpiValue} style={{ color: '#818cf8' }}>
-            {data?.savingsRate || 72}%
+            {data ? `${data.savingsRate}%` : '—'}
           </div>
           <span className={styles.kpiFooter}>High efficiency tier</span>
         </div>

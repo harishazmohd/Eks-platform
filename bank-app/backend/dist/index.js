@@ -477,9 +477,13 @@ app.post('/api/loans/apply', authMiddleware_1.authenticateToken, async (req, res
                     status: 'APPROVED',
                 },
             });
-            const checkingAccount = await tx.account.findFirst({
+            const checkingAccount = (await tx.account.findFirst({
                 where: { userId: req.user.id, accountType: 'CHECKING' },
-            });
+            })) ||
+                (await tx.account.findFirst({
+                    where: { userId: req.user.id },
+                    orderBy: { createdAt: 'asc' },
+                }));
             if (checkingAccount) {
                 await tx.account.update({
                     where: { id: checkingAccount.id },
@@ -823,29 +827,40 @@ app.delete('/api/vaults/:id', authMiddleware_1.authenticateToken, async (req, re
 // Get user cards
 app.get('/api/cards', authMiddleware_1.authenticateToken, async (req, res) => {
     try {
-        let cards = await prisma.card.findMany({
-            where: { userId: req.user.id },
-            orderBy: { createdAt: 'asc' },
-        });
-        if (cards.length === 0) {
-            const user = await prisma.user.findUnique({ where: { id: req.user.id } });
-            const { cardNumber, expiryDate } = (0, lib_1.generateMaskedCardDetails)('VISA');
-            const defaultCard = await prisma.card.create({
-                data: {
-                    userId: req.user.id,
-                    cardNumber,
-                    cardHolder: (user?.name || 'Nova Member').toUpperCase(),
-                    expiryDate,
-                    brand: 'VISA',
-                    label: 'Nova Infinite Platinum',
-                    isFrozen: false,
-                    dailyLimit: 2500.0,
-                    allowOnline: true,
-                    allowInternational: false,
-                },
+        const cards = await prisma.$transaction(async (tx) => {
+            let existingCards = await tx.card.findMany({
+                where: { userId: req.user.id },
+                orderBy: { createdAt: 'asc' },
             });
-            cards = [defaultCard];
-        }
+            if (existingCards.length === 0) {
+                // Serialize initial card provisioning per user to prevent duplicate default cards
+                await tx.$queryRaw `SELECT id FROM "User" WHERE id = ${req.user.id} FOR UPDATE`;
+                existingCards = await tx.card.findMany({
+                    where: { userId: req.user.id },
+                    orderBy: { createdAt: 'asc' },
+                });
+                if (existingCards.length === 0) {
+                    const user = await tx.user.findUnique({ where: { id: req.user.id } });
+                    const { cardNumber, expiryDate } = (0, lib_1.generateMaskedCardDetails)('VISA');
+                    const defaultCard = await tx.card.create({
+                        data: {
+                            userId: req.user.id,
+                            cardNumber,
+                            cardHolder: (user?.name || 'Nova Member').toUpperCase(),
+                            expiryDate,
+                            brand: 'VISA',
+                            label: 'Nova Infinite Platinum',
+                            isFrozen: false,
+                            dailyLimit: 2500.0,
+                            allowOnline: true,
+                            allowInternational: false,
+                        },
+                    });
+                    existingCards = [defaultCard];
+                }
+            }
+            return existingCards;
+        });
         res.status(200).json(cards.map(lib_1.serializeCard));
     }
     catch {

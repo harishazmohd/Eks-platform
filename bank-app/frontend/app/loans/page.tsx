@@ -62,7 +62,7 @@ export default function Loans() {
             const data = await res.json();
             if (Array.isArray(data)) {
               setAccounts(data);
-              if (data.length > 0) setRepayAccountId(data[0].id);
+              setRepayAccountId((prev) => prev || (data.length > 0 ? data[0].id : ''));
             }
           }
         })
@@ -281,6 +281,8 @@ export default function Loans() {
                     size="sm"
                     variant="outline"
                     onClick={() => {
+                      setRepayError('');
+                      setRepaySuccess('');
                       setRepayLoan(loan);
                       setRepayAmount(Math.min(loan.amount, 500).toString());
                     }}

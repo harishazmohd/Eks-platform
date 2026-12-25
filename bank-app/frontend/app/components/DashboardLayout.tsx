@@ -17,7 +17,7 @@ interface AccountOption {
 }
 
 export function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const { isAuthenticated, user, token, privacyMode, togglePrivacyMode, triggerRefresh, refreshTrigger } = useAuth();
+  const { isAuthenticated, isReady, user, token, logout, privacyMode, togglePrivacyMode, triggerRefresh, refreshTrigger } = useAuth();
   const router = useRouter();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -34,15 +34,19 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
   const [depositSuccess, setDepositSuccess] = useState('');
 
   useEffect(() => {
-    if (!isAuthenticated) {
+    if (isReady && !isAuthenticated) {
       router.push('/login');
     }
-  }, [isAuthenticated, router]);
+  }, [isReady, isAuthenticated, router]);
 
   useEffect(() => {
     if (token) {
       fetch('/api/accounts', { headers: { Authorization: `Bearer ${token}` } })
         .then(async (res) => {
+          if (res.status === 401 || res.status === 403) {
+            logout();
+            return;
+          }
           if (res.ok) {
             const data = await res.json();
             if (Array.isArray(data)) {
@@ -53,7 +57,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
         })
         .catch(console.error);
     }
-  }, [token, refreshTrigger]);
+  }, [token, refreshTrigger, logout]);
 
   const handleDepositSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -96,7 +100,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
     }
   };
 
-  if (!isAuthenticated) return null;
+  if (!isReady || !isAuthenticated) return null;
 
   return (
     <div className={styles.layout}>

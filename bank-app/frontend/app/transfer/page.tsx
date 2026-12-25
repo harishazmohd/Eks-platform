@@ -61,6 +61,7 @@ export default function Transfer() {
   const [newBenAcc, setNewBenAcc] = useState('');
   const [showNewBen, setShowNewBen] = useState(false);
   const [benLoading, setBenLoading] = useState(false);
+  const [benError, setBenError] = useState('');
 
   useEffect(() => {
     if (token) {
@@ -135,6 +136,11 @@ export default function Transfer() {
 
     try {
       if (activeTab === 'BILL_PAY') {
+        if (!toAccountNumber.trim()) {
+          setError('Please select a utility biller');
+          setLoading(false);
+          return;
+        }
         // Use withdrawal endpoint for bill pay
         const res = await fetch('/api/accounts/withdraw', {
           method: 'POST',
@@ -196,6 +202,7 @@ export default function Transfer() {
 
   const handleAddBeneficiary = async (e: React.FormEvent) => {
     e.preventDefault();
+    setBenError('');
     setBenLoading(true);
     try {
       const res = await fetch('/api/beneficiaries', {
@@ -206,15 +213,17 @@ export default function Transfer() {
         },
         body: JSON.stringify({ name: newBenName, accountNumber: newBenAcc }),
       });
+      const data = await res.json();
       if (res.ok) {
-        const ben = await res.json();
-        setBeneficiaries((prev) => [ben, ...prev]);
+        setBeneficiaries((prev) => [data, ...prev]);
         setNewBenName('');
         setNewBenAcc('');
         setShowNewBen(false);
+      } else {
+        setBenError(data.error || 'Failed to save beneficiary');
       }
-    } catch (err) {
-      console.error(err);
+    } catch {
+      setBenError('Network error while saving beneficiary');
     } finally {
       setBenLoading(false);
     }
@@ -259,6 +268,9 @@ export default function Transfer() {
               onClick={() => {
                 setActiveTab('TRANSFER');
                 setCategory('TRANSFER');
+                setToAccountNumber('');
+                setError('');
+                setMessage('');
               }}
             >
               <Send size={16} />
@@ -270,6 +282,10 @@ export default function Transfer() {
               onClick={() => {
                 setActiveTab('BILL_PAY');
                 setCategory('UTILITIES');
+                setToAccountNumber('');
+                setShowAutocomplete(false);
+                setError('');
+                setMessage('');
               }}
             >
               <Receipt size={16} />
@@ -617,6 +633,7 @@ export default function Transfer() {
                   className={styles.input}
                   required
                 />
+                {benError && <div className={styles.error}>{benError}</div>}
                 <Button type="submit" loading={benLoading} size="sm" variant="secondary" fullWidth>
                   Save Beneficiary
                 </Button>

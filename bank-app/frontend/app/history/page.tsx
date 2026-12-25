@@ -30,7 +30,7 @@ interface Transaction {
 }
 
 export default function HistoryPage() {
-  const { token, privacyMode } = useAuth();
+  const { token, privacyMode, refreshTrigger } = useAuth();
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [typeFilter, setTypeFilter] = useState<'ALL' | 'INCOMING' | 'OUTGOING'>('ALL');
@@ -49,7 +49,7 @@ export default function HistoryPage() {
         })
         .catch(console.error);
     }
-  }, [token]);
+  }, [token, refreshTrigger]);
 
   const filteredTransactions = transactions.filter((tx) => {
     // Type filter
@@ -92,14 +92,16 @@ export default function HistoryPage() {
       tx.amount.toFixed(2),
     ]);
 
-    const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
-    const encodedUri = encodeURI(csvContent);
+    const csvContent = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const objectUrl = URL.createObjectURL(blob);
     const link = document.createElement('a');
-    link.setAttribute('href', encodedUri);
+    link.setAttribute('href', objectUrl);
     link.setAttribute('download', `novabank_statement_${new Date().toISOString().slice(0, 10)}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    URL.revokeObjectURL(objectUrl);
   };
 
   const categories = Array.from(new Set(transactions.map((t) => t.category).filter(Boolean)));
