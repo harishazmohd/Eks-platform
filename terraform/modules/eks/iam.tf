@@ -198,3 +198,20 @@ resource "aws_iam_role_policy_attachment" "karpenter_node" {
   role       = aws_iam_role.karpenter_node.name
   policy_arn = "arn:${data.aws_partition.current.partition}:iam::aws:policy/${each.value}"
 }
+
+# IAM role and policy attachment for the EBS CSI Driver Controller
+
+resource "aws_iam_role" "ebs_csi_role" {
+  name               = "${local.name_prefix}-ebc-csi-driver"
+  assume_role_policy = data.aws_iam_policy_document.ebs_csi_policy.json
+
+  description = "IAM role for the EBS CSI Driver"
+  tags = merge(local.common_tags, {
+    Name = "${local.name_prefix}-ebc-csi-driver"
+  })
+}
+
+resource "aws_iam_role_policy_attachment" "ebs_csi_driver" {
+  role       = aws_iam_role.ebs_csi_role.name
+  policy_arn = "${local.policy_prefix}/service-role/AmazonEBSCSIDriverPolicy"
+}

@@ -108,6 +108,12 @@ locals {
       resolve_conflicts_on_create = "OVERWRITE"
       resolve_conflicts_on_update = "OVERWRITE"
     }
+    "ebs_csi_driver" = {
+      addon_name                  = "ebs-csi-driver"
+      addon_version               = ""
+      resolve_conflicts_on_create = "OVERWRITE"
+      resolve_conflicts_on_update = "OVERWRITE"
+    }
   }
 
   namespaces = {

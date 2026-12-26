@@ -118,26 +118,26 @@ data "aws_iam_policy_document" "external_secrets_assume_role" {
 
 # Karpenter uses a separate service-account trust policy for node provisioning.
 data "aws_iam_policy_document" "karpenter_policy_document" {
-    statement {
-      sid = "KarpenterControllerAssumeRole"
-      effect = "Allow"
-      actions = ["sts:AssumeRoleWithWebIdentity"]
-      principals {
-        type = "Federated"
-        identifiers = [aws_iam_openid_connect_provider.this.arn]
-      }
-
-      condition {
-        test = "StringEquals"
-        variable = "${local.oidc_host}:aud"
-        values = ["sts.amazonaws.com"]
-      }
-      condition {
-        test = "StringEquals"
-        variable = "${local.oidc_host}:sub"
-        values = ["system:serviceaccount:karpenter:karpenter"]
-      }
+  statement {
+    sid     = "KarpenterControllerAssumeRole"
+    effect  = "Allow"
+    actions = ["sts:AssumeRoleWithWebIdentity"]
+    principals {
+      type        = "Federated"
+      identifiers = [aws_iam_openid_connect_provider.this.arn]
     }
+
+    condition {
+      test     = "StringEquals"
+      variable = "${local.oidc_host}:aud"
+      values   = ["sts.amazonaws.com"]
+    }
+    condition {
+      test     = "StringEquals"
+      variable = "${local.oidc_host}:sub"
+      values   = ["system:serviceaccount:karpenter:karpenter"]
+    }
+  }
 }
 
 # Karpenter Node role policy allows Karpenter to provision EC2 nodes in the cluster.
@@ -155,4 +155,39 @@ data "aws_iam_policy_document" "karpenter_node_role" {
       ]
     }
   }
+}
+
+# Only the EBS CSI controller can assume this role
+
+data "aws_iam_policy_document" "ebs_csi_policy" {
+  statement {
+    effect  = "Allow"
+    actions = ["sts:AssumeRoleWithWebIdentity"]
+
+    principals {
+      type        = "Federated"
+      identifiers = [aws_iam_openid_connect_provider.this.arn]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "${local.oidc_host}:aud"
+      values   = ["sts.amazonaws.com"]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "${local.oidc_host}:sub"
+      values = [
+        "system:serviceaccount:kube-system:ebs-csi-controller-sa"
+      ]
+    }
+  }
+}
+
+# Resolve newest EBS CSI driver version
+data "aws_eks_addon_version" "ebs_csi_driver" {
+  addon_name         = "aws-ebs-csi-driver"
+  kubernetes_version = aws_eks_cluster.this.version
+  most_recent        = true
 }

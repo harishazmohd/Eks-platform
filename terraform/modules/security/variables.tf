@@ -48,7 +48,7 @@ variable "metadata" {
 
 variable "alb_sg_id" {
   description = "ALB Security Group ID"
-  type = string
+  type        = string
 }
 
 variable "common_tags" {

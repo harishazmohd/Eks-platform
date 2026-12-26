@@ -80,5 +80,5 @@ module "eks" {
   alb_controller      = var.alb_controller
   frontend_ecr_arn    = module.ecr.repositories["frontend"].arn
   backend_ecr_arn     = module.ecr.repositories["backend"].arn
-  ecr_kms_key_arn         = local.kms_keys.ecr
+  ecr_kms_key_arn     = local.kms_keys.ecr
 }
