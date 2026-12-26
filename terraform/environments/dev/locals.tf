@@ -109,8 +109,8 @@ locals {
       resolve_conflicts_on_update = "OVERWRITE"
     }
     "ebs_csi_driver" = {
-      addon_name                  = "ebs-csi-driver"
-      addon_version               = ""
+      addon_name                  = "aws-ebs-csi-driver"
+      addon_version               = "v1.70.0-eksbuild.1"
       resolve_conflicts_on_create = "OVERWRITE"
       resolve_conflicts_on_update = "OVERWRITE"
     }
