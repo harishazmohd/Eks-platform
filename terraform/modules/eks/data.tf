@@ -185,9 +185,3 @@ data "aws_iam_policy_document" "ebs_csi_policy" {
   }
 }
 
-# Resolve newest EBS CSI driver version
-data "aws_eks_addon_version" "ebs_csi_driver" {
-  addon_name         = "aws-ebs-csi-driver"
-  kubernetes_version = aws_eks_cluster.this.version
-  most_recent        = true
-}
