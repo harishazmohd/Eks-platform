@@ -1,6 +1,7 @@
 # Controllers are installed after initial worker capacity exists.
 # ALB Controller
 resource "helm_release" "aws_load_balancer_controller" {
+  count      = var.alb_controller.enabled ? 1 : 0
   name       = local.name_prefix
   namespace  = "kube-system"
   repository = "https://aws.github.io/eks-charts"
@@ -11,7 +12,7 @@ resource "helm_release" "aws_load_balancer_controller" {
     cluster_name         = aws_eks_cluster.this.name
     region               = var.aws_region
     vpc_id               = var.vpc_id
-    service_account_name = "aws-load-balancer-controller"
+    service_account_name = var.alb_controller.name
     aws_iam_role_arn     = aws_iam_role.alb_role[0].arn
   })]
   depends_on = [aws_eks_cluster.this, aws_eks_node_group.this]

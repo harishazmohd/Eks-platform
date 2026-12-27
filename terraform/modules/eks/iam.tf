@@ -165,11 +165,12 @@ resource "aws_iam_role_policy" "karpenter_policy" {
   name = "${local.names.karpenter_controller}-policy"
   role = aws_iam_role.karpenter.id
   policy = templatefile("${path.module}/policy/karpenter.json", {
-    partition               = data.aws_partition.current.partition
-    region                  = var.aws_region
-    cluster_name            = var.cluster_config.cluster_name
-    cluster_arn             = aws_eks_cluster.this.arn
-    karpenter_node_role_arn = aws_iam_role.karpenter_node.arn
+    partition                  = data.aws_partition.current.partition
+    region                     = var.aws_region
+    cluster_name               = var.cluster_config.cluster_name
+    cluster_arn                = aws_eks_cluster.this.arn
+    karpenter_node_role_arn    = aws_iam_role.karpenter_node.arn
+    karpenter_node_profile_arn = aws_iam_instance_profile.karpenter_node.arn
   })
 }
 

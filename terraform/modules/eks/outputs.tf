@@ -38,8 +38,8 @@ output "oidc" {
 }
 
 output "alb_controller" {
-  value = try({
+  value = var.alb_controller.enabled ? {
     role_arn  = aws_iam_role.alb_role[0].arn
     role_name = aws_iam_role.alb_role[0].name
-  })
+  } : null
 }
