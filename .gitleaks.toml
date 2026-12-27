@@ -1,0 +1,10 @@
+title = "gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore previously committed Next.js build artifacts"
+paths = [
+  '''(^|/)bank-app/frontend/\.next/'''
+]
