@@ -208,6 +208,12 @@
       "Resource": "${cluster_arn}"
     },
     {
+      "Sid": "AllowScopedInstanceProfileReadAction",
+      "Effect": "Allow",
+      "Resource": "${karpenter_node_profile_arn}",
+      "Action": "iam:GetInstanceProfile"
+    },
+    {
       "Sid": "AllowUnscopedInstanceProfileListAction",
       "Effect": "Allow",
       "Resource": "*",
