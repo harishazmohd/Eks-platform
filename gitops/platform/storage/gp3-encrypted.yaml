@@ -1,0 +1,15 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: gp3-encrypted
+  labels:
+    app.kubernetes.io/managed-by: argocd
+    app.kubernetes.io/part-of: eks-platform
+provisioner: ebs.csi.aws.com
+parameters:
+  type: gp3
+  fstype: ext4
+  encrypted: "true"
+volumeBindingMode: WaitForFirstConsumer
+allowVolumeExpansion: true
+reclaimPolicy: Delete

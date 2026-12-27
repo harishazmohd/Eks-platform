@@ -5,9 +5,7 @@ resource "aws_eks_addon" "this" {
   cluster_name = aws_eks_cluster.this.name
   addon_name   = each.value.addon_name
 
-  addon_version = each.key == "ebs_csi_driver" ? (
-    data.aws_eks_addon_version.ebs_csi_driver.version
-  ) : each.value.addon_version
+  addon_version = each.value.addon_version
 
   resolve_conflicts_on_create = each.value.resolve_conflicts_on_create
   resolve_conflicts_on_update = each.value.resolve_conflicts_on_update

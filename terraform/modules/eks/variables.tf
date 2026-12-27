@@ -127,3 +127,54 @@ variable "common_tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "argocd_config" {
+  description = "Shared ArgoCD repository, namespace, and cluster server settings."
+  type = object({
+    namespace       = optional(string, "argocd")
+    repo_url        = optional(string, "https://github.com/harishazmohd/Eks-platform.git")
+    target_revision = optional(string, "main")
+    server          = optional(string, "https://kubernetes.default.svc")
+  })
+  default = {}
+}
+
+variable "argocd_projects" {
+  description = "ArgoCD AppProject definitions keyed by project key."
+  type = map(object({
+    name         = string
+    description  = string
+    source_repos = list(string)
+    destinations = list(object({
+      namespace = string
+      server    = string
+    }))
+    namespace_resource_whitelist = list(object({
+      group = string
+      kind  = string
+    }))
+    cluster_resource_whitelist = list(object({
+      group = string
+      kind  = string
+    }))
+  }))
+  default = {}
+}
+
+variable "argocd_applications" {
+  description = "ArgoCD Application definitions keyed by application key."
+  type = map(object({
+    name             = string
+    project          = string
+    path             = string
+    value_files      = optional(list(string), [])
+    namespace        = optional(string, "")
+    create_namespace = optional(bool, false)
+    prune            = optional(bool, true)
+    self_heal        = optional(bool, true)
+    repo_url         = optional(string)
+    target_revision  = optional(string)
+    server           = optional(string)
+  }))
+  default = {}
+}

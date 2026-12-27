@@ -50,4 +50,65 @@ locals {
 
   policy_prefix = "arn:${data.aws_partition.current.partition}:iam::aws:policy"
 
+  argocd_projects = {
+    for key, project in var.argocd_projects : key => {
+      apiVersion = "argoproj.io/v1alpha1"
+      kind       = "AppProject"
+      metadata = {
+        name      = project.name
+        namespace = var.argocd_config.namespace
+      }
+      spec = {
+        description                = project.description
+        sourceRepos                = project.source_repos
+        destinations               = project.destinations
+        namespaceResourceWhitelist = project.namespace_resource_whitelist
+        clusterResourceWhitelist   = project.cluster_resource_whitelist
+      }
+    }
+  }
+
+  argocd_applications = {
+    for key, app in var.argocd_applications : key => {
+      apiVersion = "argoproj.io/v1alpha1"
+      kind       = "Application"
+      metadata = {
+        name      = app.name
+        namespace = var.argocd_config.namespace
+      }
+      spec = {
+        project = app.project
+        source = merge(
+          {
+            repoURL        = coalesce(app.repo_url, var.argocd_config.repo_url)
+            targetRevision = coalesce(app.target_revision, var.argocd_config.target_revision)
+            path           = app.path
+          },
+          length(app.value_files) > 0 ? {
+            helm = {
+              valueFiles = app.value_files
+            }
+          } : {}
+        )
+        destination = {
+          server    = coalesce(app.server, var.argocd_config.server)
+          namespace = app.namespace
+        }
+        syncPolicy = merge(
+          {
+            automated = {
+              prune    = app.prune
+              selfHeal = app.self_heal
+            }
+          },
+          app.create_namespace ? {
+            syncOptions = [
+              "CreateNamespace=true"
+            ]
+          } : {}
+        )
+      }
+    }
+  }
+
 }
