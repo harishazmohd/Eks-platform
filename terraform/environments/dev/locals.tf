@@ -120,6 +120,82 @@ locals {
     bankapp = "bankapp"
   }
 
+  argocd_projects = {
+    appproject = {
+      name        = local.name_prefix
+      description = "EKS Platform Development"
+      source_repos = [
+        var.argocd_config.repo_url
+      ]
+      destinations = [
+        {
+          namespace = "bankapp"
+          server    = var.argocd_config.server
+        }
+      ]
+      namespace_resource_whitelist = [
+        { group = "", kind = "ConfigMap" },
+        { group = "", kind = "Secret" },
+        { group = "", kind = "Service" },
+        { group = "", kind = "ServiceAccount" },
+        { group = "apps", kind = "Deployment" },
+        { group = "networking.k8s.io", kind = "Ingress" },
+        { group = "networking.k8s.io", kind = "NetworkPolicy" },
+        { group = "autoscaling", kind = "HorizontalPodAutoscaler" },
+        { group = "policy", kind = "PodDisruptionBudget" },
+        { group = "external-secrets.io", kind = "ExternalSecret" }
+      ]
+      cluster_resource_whitelist = [
+        { group = "", kind = "Namespace" },
+        { group = "karpenter.sh", kind = "NodePool" },
+        { group = "karpenter.k8s.aws", kind = "EC2NodeClass" },
+        { group = "external-secrets.io", kind = "ClusterSecretStore" }
+      ]
+    }
+
+    platform_project = {
+      name        = "platform-infrastructure"
+      description = "EKS Platform Infrastructure"
+      source_repos = [
+        var.argocd_config.repo_url
+      ]
+      destinations = [
+        {
+          namespace = ""
+          server    = var.argocd_config.server
+        }
+      ]
+      namespace_resource_whitelist = []
+      cluster_resource_whitelist = [
+        { group = "storage.k8s.io", kind = "StorageClass" }
+      ]
+    }
+  }
+
+  argocd_applications = {
+    argocd_cd_main = {
+      name             = "argocd-cd-main"
+      project          = local.name_prefix
+      path             = "helm/bankapp"
+      value_files      = ["values.yaml"]
+      namespace        = local.namespaces.bankapp
+      create_namespace = true
+      prune            = true
+      self_heal        = true
+    }
+
+    argocd_cd_storage = {
+      name             = "argocd-cd-storage"
+      project          = "platform-infrastructure"
+      path             = "gitops/platform/storage"
+      value_files      = []
+      namespace        = ""
+      create_namespace = false
+      prune            = false
+      self_heal        = true
+    }
+  }
+
   # Tags & Metadata
   common_tags = merge(var.common_tags,
     {

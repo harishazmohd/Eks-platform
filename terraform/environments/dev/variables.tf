@@ -105,3 +105,14 @@ variable "common_tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "argocd_config" {
+  description = "ArgoCD repository, namespace, and revision settings."
+  type = object({
+    namespace       = optional(string, "argocd")
+    repo_url        = optional(string, "https://github.com/harishazmohd/Eks-platform.git")
+    target_revision = optional(string, "main")
+    server          = optional(string, "https://kubernetes.default.svc")
+  })
+  default = {}
+}
