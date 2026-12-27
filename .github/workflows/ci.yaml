@@ -8,12 +8,18 @@ on:
   push:
     branches:
       - main
+    paths:
+      - "gitops/**"
+      - "bank-app/**"
     paths-ignore:
       - "helm/bankapp/values.yaml"
 
   pull_request:
     branches:
       - main
+    paths:
+      - "gitops/**"
+      - "bank-app/**"
 
   workflow_dispatch:
 
